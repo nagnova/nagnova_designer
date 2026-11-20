@@ -769,23 +769,32 @@ function App() {
                   <span key={line}>{line}</span>
                 ))}
               </h2>
-              <div className="about-bio">
+              <div className="about-identity">
                 <p className="about-name">{t.aboutName}</p>
                 <p className="about-role">{t.aboutRole}</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-details-section" aria-label={t.aboutEyebrow}>
+        <div className="section-wrap about-details-inner">
+          <div className="about-story">
+            <div className="about-bio">
                 <p className="about-bio-text">{t.aboutBio}</p>
                 <p className="about-bio-text">{t.aboutBioSecond}</p>
-              </div>
-              <p className="about-mantra">
-                <span>{t.aboutMantra[0]}</span> {t.aboutMantra[1]}
-              </p>
-              <div className="about-vision">
-                <h3>{t.aboutVision}</h3>
-                <p>{t.aboutVisionText}</p>
-              </div>
-              <a className="button button-primary about-cta" href="#contact">
-                {t.aboutContact} <span aria-hidden="true">&#8599;</span>
-              </a>
-            </Reveal>
+            </div>
+            <p className="about-mantra">
+              <span>{t.aboutMantra[0]}</span> {t.aboutMantra[1]}
+            </p>
+            <div className="about-vision">
+              <h3>{t.aboutVision}</h3>
+              <p>{t.aboutVisionText}</p>
+            </div>
+            <a className="button button-primary about-cta" href="#contact">
+              {t.aboutContact} <span aria-hidden="true">&#8599;</span>
+            </a>
           </div>
           <section
             className="about-method"

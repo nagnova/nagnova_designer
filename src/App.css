@@ -1115,6 +1115,7 @@ main {
   color: #fff;
   font: 800 clamp(40px, 5.1vw, 70px)/0.98 "Montserrat", sans-serif;
   letter-spacing: -2.5px;
+  text-wrap: balance;
 }
 .about-editorial-title span {
   display: block;
@@ -1126,6 +1127,9 @@ main {
   margin: 0;
   color: #fff;
   font: 800 clamp(20px, 2vw, 25px)/1.25 "Montserrat", sans-serif;
+}
+.about-identity {
+  margin-top: 20px;
 }
 .about-role {
   margin: 4px 0 0;
@@ -1307,9 +1311,9 @@ main {
 }
 
 /* Keep the complete About section in a desktop viewport when there is room. */
-@media (min-width: 1100px) and (min-height: 760px) {
+@media (min-width: 961px) {
   .about-section {
-    min-height: 80svh;
+    min-height: max(0px, calc(100svh - var(--site-header-height)));
     padding: clamp(24px, 4vh, 38px) 0;
     display: flex;
     align-items: center;
@@ -1323,7 +1327,7 @@ main {
     align-items: center;
   }
   .about-photo-reveal {
-    width: min(100%, 370px);
+    width: min(100%, 370px, calc((100svh - var(--site-header-height) - 48px) * 0.8));
     justify-self: center;
   }
   .about-photo-placeholder {
@@ -1356,29 +1360,37 @@ main {
     margin-bottom: 9px;
   }
   .about-editorial-title {
-    font-size: clamp(40px, 3.6vw, 52px);
+    font-size: clamp(46px, 4vw, 60px);
     line-height: 0.94;
   }
   .about-bio {
     margin-top: 12px;
   }
+  .about-identity {
+    margin-top: 15px;
+  }
   .about-bio-text {
-    margin-top: 9px;
-    font-size: 12px;
-    line-height: 1.5;
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.65;
   }
   .about-mantra {
-    margin-top: 10px;
+    margin-top: 16px;
+    font-size: 16px;
   }
   .about-vision {
-    margin-top: 9px;
+    margin-top: 15px;
+  }
+  .about-vision h3,
+  .about-expertise h3 {
+    font-size: 17px;
   }
   .about-vision p {
-    font-size: 12px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 1.6;
   }
   .about-cta {
-    margin-top: 13px;
+    margin-top: 20px;
   }
   .about-method {
     --method-gap: 20px;
@@ -1386,8 +1398,8 @@ main {
     padding-top: 10px;
   }
   .about-method-heading h3 {
-    margin-top: 2px;
-    font-size: 26px;
+    margin-top: 6px;
+    font-size: 32px;
   }
   .about-method-grid {
     margin-top: 8px;
@@ -1405,12 +1417,12 @@ main {
     top: 18px;
   }
   .about-method-copy h4 {
-    margin: 4px 0 5px;
-    font-size: 14px;
+    margin: 7px 0 6px;
+    font-size: 15px;
   }
   .about-method-copy p {
-    font-size: 10px;
-    line-height: 1.4;
+    font-size: 13px;
+    line-height: 1.55;
   }
   .about-expertise {
     margin-top: 9px;
@@ -1421,7 +1433,7 @@ main {
   }
   .about-expertise h3 {
     flex: 0 0 auto;
-    font-size: 14px;
+    font-size: 16px;
   }
   .about-expertise ul {
     flex: 1;
@@ -1430,10 +1442,26 @@ main {
     gap: 8px;
   }
   .about-expertise li {
-    min-height: 34px;
-    padding: 6px 9px;
-    font-size: 10px;
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 12px;
   }
+}
+
+.about-details-section {
+  padding: 76px 0 82px;
+  background: var(--ink);
+  color: #fff;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+.about-details-inner {
+  max-width: 1160px;
+}
+.about-story {
+  max-width: 720px;
+}
+.about-story .about-bio {
+  margin-top: 0;
 }
 
 .contact-section {
@@ -1651,8 +1679,51 @@ main {
     margin: 0 auto;
   }
   .about-editorial-title {
-    font-size: clamp(36px, 8.8vw, 54px);
-    letter-spacing: -1.7px;
+    font-size: clamp(32px, 9.6vw, 46px);
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+  .about-editorial-label {
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  .about-identity {
+    margin-top: 16px;
+  }
+  .about-name {
+    font-size: clamp(19px, 5vw, 22px);
+  }
+  .about-role {
+    font-size: 13px;
+  }
+  .about-details-section {
+    padding: 58px 0 64px;
+  }
+  .about-bio-text {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .about-mantra {
+    font-size: 15px;
+  }
+  .about-vision h3,
+  .about-expertise h3 {
+    font-size: 16px;
+  }
+  .about-vision p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .about-method-heading h3 {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+  .about-method-copy h4 {
+    font-size: 15px;
+  }
+  .about-method-copy p {
+    font-size: 13px;
+    line-height: 1.6;
   }
   .about-photo-badge {
     right: 12px;
@@ -1677,8 +1748,14 @@ main {
     min-height: 420px;
   }
   .about-editorial-title {
-    font-size: clamp(40px, 5.2vw, 52px);
+    font-size: clamp(42px, 5.2vw, 52px);
     letter-spacing: -1.9px;
+  }
+  .about-name {
+    font-size: 22px;
+  }
+  .about-role {
+    font-size: 14px;
   }
 }
 

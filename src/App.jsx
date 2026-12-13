@@ -14,6 +14,7 @@ const WHATSAPP_URL = "https://wa.me/261383963224";
 const FACEBOOK_URL = "https://www.facebook.com/nagnova.design";
 const LANGUAGE_KEY = "nagnova-language";
 const LIGHTBOX_STATE = "nagnovaLightbox";
+const MOBILE_MENU_QUERY = "(max-width: 960px)";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const SECTION_IDS = [
@@ -333,6 +334,7 @@ const translations = {
     socialNav: "Réseaux et contact",
     menuClose: "Fermer le menu",
     menuOpen: "Ouvrir le menu",
+    languageLabel: "Langue",
     switchLanguage: "Switch to English",
     mailSubject: "Demande de contact",
   },
@@ -504,6 +506,7 @@ const translations = {
     socialNav: "Social and contact",
     menuClose: "Close menu",
     menuOpen: "Open menu",
+    languageLabel: "Language",
     switchLanguage: "Passer en français",
     mailSubject: "Contact request",
   },
@@ -910,6 +913,9 @@ function ZoomableImage({ src, hdSrc, alt, width, height, labels, onSwipe }) {
 
 function App() {
   const projectDialogRef = useRef(null);
+  const menuToggleRef = useRef(null);
+  const navigationRef = useRef(null);
+  const menuOpenedByKeyboard = useRef(false);
   const [category, setCategory] = useState("all");
   const [activeIndex, setActiveIndex] = useState(null);
   const [closingProject, setClosingProject] = useState(false);
@@ -1000,11 +1006,41 @@ function App() {
 
   useEffect(() => {
     if (!menuOpen) return undefined;
+    const root = document.documentElement;
+    const mobile = window.matchMedia(MOBILE_MENU_QUERY);
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
     };
+    const onViewportChange = () => {
+      if (!mobile.matches) setMenuOpen(false);
+    };
+    // overflow: hidden alone does not stop touch scrolling on phones:
+    // block scroll gestures unless they happen inside a scrollable menu.
+    const blockScroll = (event) => {
+      const nav = navigationRef.current;
+      if (nav?.contains(event.target) && nav.scrollHeight > nav.clientHeight) {
+        return;
+      }
+      event.preventDefault();
+    };
+    root.classList.add("menu-is-open");
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("wheel", blockScroll, { passive: false });
+    document.addEventListener("touchmove", blockScroll, { passive: false });
+    mobile.addEventListener("change", onViewportChange);
+    if (menuOpenedByKeyboard.current) {
+      navigationRef.current?.querySelector("a")?.focus({ preventScroll: true });
+    }
+    return () => {
+      root.classList.remove("menu-is-open");
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("wheel", blockScroll);
+      document.removeEventListener("touchmove", blockScroll);
+      mobile.removeEventListener("change", onViewportChange);
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -1085,13 +1121,17 @@ function App() {
   }
 
   const navLinks = SECTION_IDS.map((id, index) => (
-    <a
-      key={id}
-      href={`#${id}`}
-      aria-current={activeSection === id ? "location" : undefined}
-    >
-      {t.nav[index]}
-    </a>
+    <li key={id} style={{ "--i": index }}>
+      <a
+        href={`#${id}`}
+        aria-current={activeSection === id ? "location" : undefined}
+      >
+        <span className="nav-index" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="nav-label">{t.nav[index]}</span>
+      </a>
+    </li>
   ));
 
   return (
@@ -1100,7 +1140,11 @@ function App() {
         {t.skipLink}
       </a>
 
-      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+      <header
+        className={`site-header${scrolled ? " is-scrolled" : ""}${
+          menuOpen ? " is-menu-open" : ""
+        }`}
+      >
         <a className="brand" href="#accueil" aria-label={t.homeLabel}>
           <img
             className="brand-logo"
@@ -1120,12 +1164,17 @@ function App() {
             {language === "fr" ? "EN" : "FR"}
           </button>
           <button
+            ref={menuToggleRef}
             className="menu-toggle"
             type="button"
             aria-label={menuOpen ? t.menuClose : t.menuOpen}
             aria-expanded={menuOpen}
             aria-controls="main-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={(event) => {
+              // detail === 0: activated with Enter/Space, not a tap or click.
+              menuOpenedByKeyboard.current = event.detail === 0;
+              setMenuOpen((open) => !open);
+            }}
           >
             <span />
             <span />
@@ -1134,13 +1183,14 @@ function App() {
         </div>
         <nav
           id="main-navigation"
+          ref={navigationRef}
           className={`navigation${menuOpen ? " is-open" : ""}`}
           aria-label={t.mainNav}
           onClick={(event) => {
             if (event.target.closest("a")) setMenuOpen(false);
           }}
         >
-          {navLinks}
+          <ul className="nav-links">{navLinks}</ul>
           <a
             href="#contact"
             className="nav-contact"
@@ -1152,17 +1202,42 @@ function App() {
             type="button"
             className="language-toggle"
             aria-label={t.switchLanguage}
-            onClick={() => {
-              toggleLanguage();
-              setMenuOpen(false);
-            }}
+            onClick={toggleLanguage}
           >
             {language === "fr" ? "EN" : "FR"}
           </button>
+          <div className="nav-mobile-footer">
+            <div
+              className="nav-language"
+              role="group"
+              aria-label={t.languageLabel}
+            >
+              {["fr", "en"].map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  aria-pressed={language === code}
+                  onClick={() => setLanguage(code)}
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <div className="nav-social">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                WhatsApp
+              </a>
+              <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">
+                Facebook
+              </a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>E-mail</a>
+            </div>
+          </div>
         </nav>
       </header>
 
-      <main id="contenu" tabIndex={-1}>
+      <main id="contenu" tabIndex={-1} inert={menuOpen}>
         <section className="hero" id="accueil">
           <Reveal className="hero-copy" immediate>
             <p className="eyebrow">
@@ -1713,7 +1788,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="site-footer">
+      <footer className="site-footer" inert={menuOpen}>
         <div className="footer-main">
           <div className="footer-brand-block">
             <a className="footer-brand" href="#accueil" aria-label={t.backHome}>

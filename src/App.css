@@ -1592,10 +1592,9 @@ main {
     gap: 30px;
   }
   .site-header {
-    min-height: 0;
+    min-height: var(--site-header-height);
     padding: 10px 5%;
     flex-direction: row;
-    flex-wrap: wrap;
     gap: 0;
   }
   .brand-logo {
@@ -1646,48 +1645,6 @@ main {
   .menu-toggle:focus-visible {
     outline: 2px solid var(--red);
     outline-offset: 3px;
-  }
-  .navigation {
-    width: 100%;
-    margin-top: 0;
-    padding: 0;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    border-top: 1px solid transparent;
-  }
-  .navigation.is-open {
-    margin-top: 10px;
-    padding-top: 8px;
-    display: flex;
-    border-top-color: var(--line);
-    animation: navigation-reveal 220ms var(--ease-out) both;
-  }
-  .navigation a {
-    min-height: 44px;
-    padding: 0 8px;
-    font-size: 13px;
-  }
-  .navigation .nav-contact {
-    min-height: 44px;
-    justify-content: center;
-    margin: 4px 0 2px;
-  }
-  .language-toggle {
-    min-height: 44px;
-    align-self: flex-start;
-  }
-}
-
-@keyframes navigation-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -2730,12 +2687,6 @@ main:focus {
 }
 
 /* Menu mobile : cibles tactiles plus lisibles */
-@media (max-width: 960px) {
-  .navigation a,
-  .navigation .nav-contact {
-    font-size: 16px;
-  }
-}
 @media (max-width: 480px) {
   .portfolio-title {
     font-size: 15px;
@@ -2765,5 +2716,289 @@ main:focus {
   }
   .navigation .nav-contact {
     padding: 0 14px;
+  }
+}
+
+/* =========================================================
+   Menu — liste ordinateur & panneau plein écran sur mobile
+   ========================================================= */
+.nav-links {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  list-style: none;
+}
+.nav-index,
+.nav-mobile-footer {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --site-header-height: 66px;
+  }
+  .site-header {
+    z-index: 40;
+  }
+  /* Le flou du header ferait du panneau un enfant « fixe » du header. */
+  .site-header.is-menu-open {
+    border-bottom-color: var(--line);
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  html.menu-is-open {
+    overflow: hidden;
+  }
+
+  .navigation {
+    position: fixed;
+    z-index: 39;
+    top: var(--site-header-height);
+    right: 0;
+    left: 0;
+    height: calc(100vh - var(--site-header-height));
+    height: calc(100dvh - var(--site-header-height));
+    padding: clamp(20px, 4vh, 36px) 6%
+      calc(20px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ink);
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition:
+      opacity 240ms ease,
+      transform 320ms var(--ease-out),
+      visibility 0s linear 320ms;
+  }
+  .navigation.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 240ms ease,
+      transform 320ms var(--ease-out),
+      visibility 0s;
+  }
+  .navigation .language-toggle {
+    display: none;
+  }
+
+  /* Liens principaux */
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nav-links li {
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+  }
+  .navigation.is-open .nav-links li {
+    animation: nav-item-in 460ms var(--ease-out) both;
+    animation-delay: calc(80ms + var(--i) * 55ms);
+  }
+  .navigation .nav-links a {
+    min-height: clamp(58px, 9.5vh, 76px);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #fff;
+    font: 700 clamp(26px, 7.4vw, 36px)/1.1 "Montserrat", sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .navigation .nav-links a::after {
+    display: none;
+  }
+  .nav-index {
+    display: inline-block;
+    width: 26px;
+    flex: 0 0 26px;
+    color: rgb(255 255 255 / 40%);
+    font: 600 12px/1 "Poppins", sans-serif;
+    letter-spacing: 1px;
+  }
+  .nav-label {
+    transition:
+      color 180ms ease,
+      transform 220ms var(--ease-out);
+  }
+  .navigation .nav-links a:hover .nav-label,
+  .navigation .nav-links a:focus-visible .nav-label {
+    transform: translateX(6px);
+  }
+  .navigation .nav-links a[aria-current="location"] .nav-label {
+    color: var(--red);
+  }
+  .navigation .nav-links a[aria-current="location"] .nav-index {
+    color: var(--red);
+  }
+  .navigation .nav-links a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  /* Appel à l'action */
+  .navigation .nav-contact {
+    min-height: 56px;
+    margin-top: clamp(22px, 4vh, 32px);
+    padding: 0 20px;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--red);
+    color: #fff;
+    font-size: 16px;
+  }
+  .navigation .nav-contact span {
+    color: #fff;
+  }
+  .navigation.is-open .nav-contact {
+    animation: nav-item-in 460ms var(--ease-out) 380ms both;
+  }
+
+  /* Pied du panneau : langue + réseaux */
+  .nav-mobile-footer {
+    margin-top: auto;
+    padding-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  .navigation.is-open .nav-mobile-footer {
+    animation: nav-item-in 460ms var(--ease-out) 440ms both;
+  }
+  .nav-language {
+    padding: 4px;
+    display: inline-flex;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 999px;
+  }
+  .nav-language button {
+    min-width: 52px;
+    min-height: 40px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgb(255 255 255 / 70%);
+    font: 600 14px/1 "Poppins", sans-serif;
+    cursor: pointer;
+    transition:
+      background 180ms ease,
+      color 180ms ease;
+  }
+  .nav-language button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--ink);
+  }
+  .nav-language button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  .nav-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .navigation .nav-social a {
+    min-height: 44px;
+    color: rgb(255 255 255 / 72%);
+    font-size: 14px;
+  }
+  .navigation .nav-social a::after {
+    display: none;
+  }
+  .navigation .nav-social a:hover {
+    color: #fff;
+  }
+
+  /* Bouton burger : deux traits qui se croisent */
+  .menu-toggle {
+    gap: 6px;
+  }
+  .menu-toggle span {
+    width: 20px;
+    transition:
+      transform 280ms var(--ease-out),
+      opacity 180ms ease,
+      width 280ms var(--ease-out);
+  }
+  .menu-toggle span:nth-child(2) {
+    width: 14px;
+    align-self: flex-end;
+    margin-right: 2px;
+  }
+  .menu-toggle[aria-expanded="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .menu-toggle[aria-expanded="true"] span {
+    background: #fff;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    width: 0;
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+/* Petits écrans (iPhone SE…) : tout le menu tient sans défiler */
+@media (max-width: 960px) and (max-height: 700px) {
+  .navigation {
+    padding-top: 14px;
+  }
+  .navigation .nav-links a {
+    min-height: 50px;
+    font-size: clamp(24px, 6.6vw, 28px);
+  }
+  .navigation .nav-contact {
+    min-height: 50px;
+    margin-top: 18px;
+  }
+  .nav-mobile-footer {
+    padding-top: 18px;
+    gap: 10px 20px;
+  }
+}
+@media (max-width: 960px) {
+  .site-header.is-menu-open .language-toggle-mobile {
+    visibility: hidden;
+  }
+}
+
+/* Paysage sur téléphone : liens plus compacts */
+@media (max-width: 960px) and (max-height: 520px) {
+  .navigation .nav-links a {
+    min-height: 46px;
+    font-size: 22px;
+  }
+  .navigation .nav-contact {
+    min-height: 46px;
+    margin-top: 16px;
+  }
+  .nav-mobile-footer {
+    padding-top: 16px;
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }

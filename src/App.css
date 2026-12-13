@@ -2650,3 +2650,120 @@ main:focus {
     display: none;
   }
 }
+
+/* =========================================================
+   Échelle typographique — source unique des tailles de texte
+   Texte courant 16 px · secondaire 15 px · interface 14–15 px
+   Étiquettes en capitales : 12 px minimum
+   ========================================================= */
+
+/* Texte courant */
+.section-intro,
+.portfolio-intro,
+.service-description,
+.about-bio-text,
+.about-mantra,
+.contact-copy > p:not(.eyebrow) {
+  font-size: 16px;
+}
+
+/* Texte secondaire */
+.skill-card p,
+.about-vision p,
+.about-method-copy p,
+.about-role,
+.portfolio-lightbox-description,
+.contact-copy > p.contact-direct {
+  font-size: 15px;
+}
+
+/* Interface : menus, boutons, filtres, formulaire */
+.navigation a,
+.navigation .nav-contact,
+.contact-form label,
+.about-expertise li,
+.site-footer .footer-navigation a,
+.site-footer .footer-contact,
+.site-footer .footer-top-link {
+  font-size: 14px;
+}
+.button,
+.hero-actions .button,
+.portfolio-filter {
+  font-size: 15px;
+}
+.language-toggle,
+.portfolio-view,
+.skill-number,
+.service-number,
+.technology-name,
+.about-photo-fallback,
+.footer-bottom p,
+.site-footer .footer-social a {
+  font-size: 13px;
+}
+
+/* Étiquettes en capitales */
+.eyebrow,
+.hero-note,
+.visual-label,
+.service-tag,
+.skill-tools,
+.technology-caption,
+.footer-tagline,
+.about-editorial-label,
+.about-method-eyebrow,
+.portfolio-hint,
+.portfolio-index,
+.portfolio-category,
+.portfolio-lightbox-category {
+  font-size: 12px;
+}
+.about-photo-badge span {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+
+/* Titres des cartes du portfolio */
+.portfolio-title {
+  font-size: 17px;
+}
+
+/* Menu mobile : cibles tactiles plus lisibles */
+@media (max-width: 960px) {
+  .navigation a,
+  .navigation .nav-contact {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .portfolio-title {
+    font-size: 15px;
+  }
+  .portfolio-category {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  .hero-actions .button {
+    font-size: 14px;
+  }
+}
+.portfolio-filter sup {
+  font-size: 11px;
+}
+
+/* Petits ordinateurs / tablettes en paysage : menu compact */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .site-header {
+    gap: 20px;
+  }
+  .brand-logo {
+    width: 150px;
+  }
+  .navigation {
+    gap: 16px;
+  }
+  .navigation .nav-contact {
+    padding: 0 14px;
+  }
+}

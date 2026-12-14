@@ -1,4 +1,3 @@
-import Method from "./Method.jsx";
 import Reveal from "./Reveal.jsx";
 
 export default function About({ t }) {
@@ -73,7 +72,6 @@ export default function About({ t }) {
               {t.aboutContact} <span aria-hidden="true">↗</span>
             </a>
           </Reveal>
-          <Method t={t} />
           <Reveal className="about-expertise" delay={180}>
             <h3>{t.aboutExpertise}</h3>
             <ul>

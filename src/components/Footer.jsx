@@ -16,7 +16,7 @@ export default function Footer({ t, inert }) {
               loading="lazy"
             />
           </a>
-          <p className="footer-tagline">{t.heroNote}</p>
+          <p className="footer-tagline">{t.slogan}</p>
         </div>
         <nav className="footer-navigation" aria-label={t.footerNav}>
           {SECTION_IDS.map((id, index) => (

@@ -103,6 +103,9 @@ export default function ProjectLightbox({
           <div className="portfolio-lightbox-caption">
             <p className="portfolio-lightbox-category">
               {t.categories[project.category]}
+              {project.concept && (
+                <span className="portfolio-badge">{t.concept}</span>
+              )}
             </p>
             <h2 id="portfolio-lightbox-title">{project[language][0]}</h2>
             <p className="portfolio-lightbox-description">

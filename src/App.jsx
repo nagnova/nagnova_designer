@@ -4,6 +4,7 @@ import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
+import Method from "./components/Method.jsx";
 import Portfolio from "./components/Portfolio.jsx";
 import Services from "./components/Services.jsx";
 import Skills from "./components/Skills.jsx";
@@ -45,10 +46,11 @@ function App() {
 
       <main id="contenu" tabIndex={-1} inert={menuOpen}>
         <Hero t={t} />
-        <About t={t} />
-        <Services t={t} />
-        <Skills t={t} />
         <Portfolio t={t} language={language} />
+        <Services t={t} />
+        <Method t={t} />
+        <About t={t} />
+        <Skills t={t} />
         <Contact t={t} />
       </main>
 

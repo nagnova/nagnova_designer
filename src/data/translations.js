@@ -1,46 +1,53 @@
 export const translations = {
   fr: {
-    nav: ["Accueil", "À propos", "Services", "Compétences", "Réalisations"],
+    nav: ["Accueil", "Réalisations", "Services", "Méthode", "Studio"],
     skipLink: "Aller au contenu",
     contact: "Parlons de votre projet",
-    heroEyebrow: "STUDIO CRÉATIF · DESIGN · STRATÉGIE",
-    heroTitle: "Donnons à votre marque",
-    heroAccent: "une identité forte.",
-    discover: "Découvrir nos services",
+    heroEyebrow: "STUDIO DE DESIGN GRAPHIQUE",
+    heroTitle: "Votre activité mérite",
+    heroAccent: "une image forte.",
+    heroLead:
+      "NAGNOVA DESIGNER aide les petites entreprises à construire une image professionnelle, visible et cohérente, pour attirer plus de clients.",
     work: "Voir les réalisations",
-    heroNote: "CRÉER AVEC SENS. MARQUER LES ESPRITS.",
+    heroNote: "IDENTITÉ VISUELLE · LOGOS · SUPPORTS PUBLICITAIRES",
+    slogan: "Votre activité mérite une image forte.",
     heroVisual: "Composition graphique animée avec le N de NAGNOVA",
     strategy: "STRATÉGIE",
     creativity: "CRÉATIVITÉ",
-    sectionServices: "CE QUE NOUS FAISONS",
-    servicesTitle: "Le design au service de vos ambitions.",
+    sectionServices: "SERVICES",
+    servicesTitle: "Des supports pensés pour attirer vos clients.",
     servicesIntro:
-      "Des solutions créatives pensées pour construire une marque cohérente et mémorable.",
+      "Trois expertises prioritaires pour bâtir une image forte, et tous les supports dont votre activité a besoin au quotidien.",
     services: [
       {
         tag: "BRANDING",
-        title: "Identité visuelle",
+        title: "Identité visuelle complète",
         description:
-          "Construisons une identité visuelle cohérente pour aider votre entreprise à affirmer sa personnalité.",
-      },
-      {
-        tag: "DESIGN",
-        title: "Design graphique",
-        description:
-          "Des créations graphiques adaptées à votre activité pour présenter vos produits et vos messages avec clarté.",
+          "Logo, couleurs, typographies et règles d’usage : un système visuel cohérent pour que votre entreprise soit reconnue au premier regard.",
       },
       {
         tag: "LOGO",
-        title: "Création de logo",
+        title: "Création ou modernisation de logo",
         description:
-          "Un logo pensé pour représenter votre activité et rendre votre marque reconnaissable.",
+          "Un nouveau logo, ou la remise à niveau de celui que vous avez déjà, pensé pour représenter votre activité et rester lisible sur tous vos supports.",
       },
       {
-        tag: "RÉSEAUX SOCIAUX",
-        title: "Community management",
+        tag: "PUBLICITÉ",
+        title: "Affiches, flyers et campagnes",
         description:
-          "Une communication organisée sur les réseaux sociaux pour présenter votre entreprise et garder le lien avec votre public.",
+          "Des supports publicitaires percutants pour annoncer une offre, un événement ou un lancement, et donner envie de vous contacter.",
       },
+    ],
+    complementaryTitle: "Services complémentaires",
+    complementaryIntro:
+      "Pour que votre image reste cohérente sur chaque support, au quotidien.",
+    complementary: [
+      "Créations pour réseaux sociaux",
+      "Photographie et retouche",
+      "Cartes de visite et documents professionnels",
+      "Devis, factures et présentations commerciales",
+      "Packaging, stickers et signalétique",
+      "Vêtements et merchandising",
     ],
     skillsEyebrow: "SAVOIR-FAIRE",
     skillsTitle: "Des idées, de la création et du savoir-faire.",
@@ -60,23 +67,18 @@ export const translations = {
         tools: "Photoshop · Lightroom",
       },
       {
-        title: "Communication digitale",
+        title: "Créations pour réseaux sociaux",
         description:
-          "Création de contenus numériques et animation des réseaux sociaux au service des marques.",
+          "Visuels adaptés aux formats des réseaux sociaux, cohérents avec l’identité de votre marque.",
         tools: "Contenu · Réseaux sociaux · Marque",
-      },
-      {
-        title: "Montage vidéo",
-        description:
-          "Montage vidéo et création de contenus animés pour raconter une idée en mouvement.",
-        tools: "Notions : Premiere Pro · After Effects",
       },
     ],
     tools: "LES OUTILS QUE NOUS UTILISONS",
     portfolioEyebrow: "NOTRE UNIVERS CRÉATIF",
     portfolioTitle: "Nos réalisations",
     portfolioIntro:
-      "Découvrez une sélection de créations graphiques imaginées pour donner vie aux idées et valoriser les marques.",
+      "Affiches, supports imprimés et visuels pour les réseaux sociaux : une sélection de créations réalisées par le studio.",
+    concept: "Concept personnel",
     filtersLabel: "Filtrer les réalisations",
     categories: {
       all: "Tout",
@@ -96,7 +98,7 @@ export const translations = {
     zoomHint: "Clic ou molette pour zoomer · glisser pour se déplacer",
     zoomHintTouch: "Touchez ou pincez pour zoomer",
     next: "Projet suivant",
-    aboutEyebrow: "À PROPOS",
+    aboutEyebrow: "LE STUDIO",
     aboutTitleLines: [
       "Designer graphique,",
       "bâtisseur",
@@ -118,12 +120,14 @@ export const translations = {
     aboutExpertise: "Mes domaines de création",
     aboutExpertises: [
       "Identité visuelle et branding",
-      "Design UI/UX",
-      "Affiches publicitaires et supports de communication",
-      "Illustration",
+      "Création et modernisation de logos",
+      "Affiches, flyers et campagnes",
+      "Supports print et documents professionnels",
     ],
     aboutMethodEyebrow: "MÉTHODE DE TRAVAIL",
-    aboutMethodTitle: "Comment je travaille",
+    aboutMethodTitle: "Une méthode claire, du brief à la livraison.",
+    aboutMethodIntro:
+      "Chaque projet suit quatre étapes, pour avancer avec vous de façon claire et structurée.",
     aboutMethodSteps: [
       [
         "Découverte",
@@ -180,47 +184,54 @@ export const translations = {
     mailSubject: "Demande de contact",
   },
   en: {
-    nav: ["Home", "About", "Services", "Skills", "Portfolio"],
+    nav: ["Home", "Work", "Services", "Process", "Studio"],
     skipLink: "Skip to content",
     contact: "Let’s talk about your project",
-    heroEyebrow: "CREATIVE STUDIO · DESIGN · STRATEGY",
-    heroTitle: "Let’s give your brand",
-    heroAccent: "a bold identity.",
-    discover: "Explore our services",
+    heroEyebrow: "GRAPHIC DESIGN STUDIO",
+    heroTitle: "Your business deserves",
+    heroAccent: "a strong image.",
+    heroLead:
+      "NAGNOVA DESIGNER helps small businesses build a professional, visible and consistent image that attracts more customers.",
     work: "See our work",
-    heroNote: "CREATE WITH PURPOSE. MAKE AN IMPACT.",
+    heroNote: "VISUAL IDENTITY · LOGOS · ADVERTISING",
+    slogan: "Your business deserves a strong image.",
     heroVisual: "Animated graphic composition featuring the NAGNOVA N",
     strategy: "STRATEGY",
     creativity: "CREATIVITY",
-    sectionServices: "WHAT WE DO",
-    servicesTitle: "Design that brings your ambitions to life.",
+    sectionServices: "SERVICES",
+    servicesTitle: "Designed to bring you customers.",
     servicesIntro:
-      "Creative solutions designed to build a consistent, memorable brand.",
+      "Three core areas of expertise to build a strong image, plus every material your business needs day to day.",
     services: [
       {
         tag: "BRANDING",
-        title: "Visual identity",
+        title: "Complete visual identity",
         description:
-          "Let’s build a consistent visual identity that helps your business express its personality.",
-      },
-      {
-        tag: "DESIGN",
-        title: "Graphic design",
-        description:
-          "Graphic design tailored to your business, presenting your products and messages clearly.",
+          "Logo, colors, typography and usage rules: one consistent visual system so your business is recognized at first glance.",
       },
       {
         tag: "LOGO",
-        title: "Logo design",
+        title: "Logo design or refresh",
         description:
-          "A logo designed to represent your business and make your brand recognizable.",
+          "A new logo, or an update of the one you already have, designed to represent your business and stay legible everywhere.",
       },
       {
-        tag: "SOCIAL MEDIA",
-        title: "Social media management",
+        tag: "ADVERTISING",
+        title: "Posters, flyers and campaigns",
         description:
-          "A thoughtful social media presence to showcase your business and stay connected with your audience.",
+          "Striking advertising materials to announce an offer, an event or a launch, and make people want to get in touch.",
       },
+    ],
+    complementaryTitle: "Additional services",
+    complementaryIntro:
+      "To keep your image consistent on every material, every day.",
+    complementary: [
+      "Social media designs",
+      "Photography and retouching",
+      "Business cards and professional documents",
+      "Quotes, invoices and sales presentations",
+      "Packaging, stickers and signage",
+      "Apparel and merchandise",
     ],
     skillsEyebrow: "OUR EXPERTISE",
     skillsTitle: "Ideas, creativity, and expertise.",
@@ -238,22 +249,18 @@ export const translations = {
         tools: "Photoshop · Lightroom",
       },
       {
-        title: "Digital communication",
+        title: "Social media designs",
         description:
-          "Digital content creation and social media management for brands.",
+          "Visuals tailored to each social media format and consistent with your brand identity.",
         tools: "Content · Social media · Branding",
-      },
-      {
-        title: "Video editing",
-        description: "Video editing and motion content that bring ideas to life.",
-        tools: "Basics: Premiere Pro · After Effects",
       },
     ],
     tools: "TOOLS WE USE",
     portfolioEyebrow: "OUR CREATIVE WORLD",
     portfolioTitle: "Selected work",
     portfolioIntro:
-      "Explore a selection of graphic design projects created to bring ideas to life and elevate brands.",
+      "Posters, print materials and social media visuals: a selection of work created by the studio.",
+    concept: "Personal concept",
     filtersLabel: "Filter projects",
     categories: {
       all: "All",
@@ -273,7 +280,7 @@ export const translations = {
     zoomHint: "Click or scroll to zoom · drag to move",
     zoomHintTouch: "Tap or pinch to zoom",
     next: "Next project",
-    aboutEyebrow: "ABOUT",
+    aboutEyebrow: "THE STUDIO",
     aboutTitleLines: ["Graphic designer,", "builder", "of brand identities."],
     aboutName: "NAGNOVA Houssen bin Yliasse",
     aboutRole: "Graphic designer & visual creative",
@@ -291,12 +298,14 @@ export const translations = {
     aboutExpertise: "Creative fields",
     aboutExpertises: [
       "Visual identity & branding",
-      "UI/UX design",
-      "Advertising posters & communication materials",
-      "Illustration",
+      "Logo design & refresh",
+      "Posters, flyers & campaigns",
+      "Print & professional documents",
     ],
-    aboutMethodEyebrow: "HOW I WORK",
-    aboutMethodTitle: "My process",
+    aboutMethodEyebrow: "HOW WE WORK",
+    aboutMethodTitle: "A clear process, from brief to delivery.",
+    aboutMethodIntro:
+      "Every project follows four steps, so we move forward together clearly and methodically.",
     aboutMethodSteps: [
       [
         "Discovery",

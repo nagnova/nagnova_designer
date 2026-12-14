@@ -12,12 +12,13 @@ export default function Hero({ t }) {
           {t.heroTitle}
           <span className="headline-accent"> {t.heroAccent}</span>
         </h1>
+        <p className="hero-lead">{t.heroLead}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#services">
-            {t.discover} <span aria-hidden="true">↗</span>
+          <a className="button button-primary" href="#realisations">
+            {t.work} <span aria-hidden="true">↓</span>
           </a>
-          <a className="button button-secondary" href="#realisations">
-            {t.work}
+          <a className="button button-secondary" href="#contact">
+            {t.contact} <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div className="hero-note">

@@ -122,6 +122,7 @@ export default function Portfolio({ t, language }) {
             <ul className="portfolio-column" key={columnIndex}>
               {column.map(({ project, index }) => {
                 const [title] = project[language];
+                const label = project.concept ? `${title} (${t.concept})` : title;
                 return (
                   <li
                     className="portfolio-item"
@@ -131,7 +132,7 @@ export default function Portfolio({ t, language }) {
                       <button
                         type="button"
                         className="portfolio-card"
-                        aria-label={`${t.open} : ${title}`}
+                        aria-label={`${t.open} : ${label}`}
                         onClick={() => openProject(index)}
                       >
                         <span
@@ -163,6 +164,11 @@ export default function Portfolio({ t, language }) {
                             <span className="portfolio-category">
                               {t.categories[project.category]}
                             </span>
+                            {project.concept && (
+                              <span className="portfolio-badge">
+                                {t.concept}
+                              </span>
+                            )}
                           </span>
                         </span>
                       </button>

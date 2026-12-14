@@ -15,8 +15,16 @@ export const projects = [
     width: 500,
     height: 889,
     category: "social",
-    fr: ["Porsche Design", "Visuel automobile au format story."],
-    en: ["Porsche Design", "Automotive visual in story format."],
+    // Concept personnel : ne jamais le présenter comme une commande client.
+    concept: true,
+    fr: [
+      "Porsche Design",
+      "Concept personnel : visuel automobile au format story, réalisé hors commande.",
+    ],
+    en: [
+      "Porsche Design",
+      "Personal concept: automotive visual in story format, not a client commission.",
+    ],
   },
   {
     id: "brochure-asaf-recto",

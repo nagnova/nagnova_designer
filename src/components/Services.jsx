@@ -2,6 +2,7 @@ import { pad2 } from "../lib/format.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 
+// Services prioritaires (charte V2.0, §6) puis services complémentaires.
 export default function Services({ t }) {
   return (
     <section className="services section-wrap" id="services">
@@ -16,17 +17,33 @@ export default function Services({ t }) {
             <article className="service-card">
               <div className="service-top">
                 <span className="service-number">{pad2(index + 1)}</span>
-                <span className="service-arrow" aria-hidden="true">
-                  ↗
-                </span>
+                <span className="service-tag">{service.tag}</span>
               </div>
-              <p className="service-tag">{service.tag}</p>
               <h3>{service.title}</h3>
               <p className="service-description">{service.description}</p>
+              <a className="service-link" href="#contact">
+                {t.contact} <span aria-hidden="true">↗</span>
+              </a>
             </article>
           </Reveal>
         ))}
       </div>
+      <Reveal className="service-extra" delay={120}>
+        <div className="service-extra-heading">
+          <h3>{t.complementaryTitle}</h3>
+          <p>{t.complementaryIntro}</p>
+        </div>
+        <ul className="service-extra-list">
+          {t.complementary.map((item, index) => (
+            <li key={item}>
+              <span className="service-extra-index" aria-hidden="true">
+                {pad2(index + 4)}
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

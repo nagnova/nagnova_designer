@@ -18,9 +18,9 @@ export const CURRENT_YEAR = new Date().getFullYear();
 // Sections listées dans la navigation, dans l'ordre d'affichage.
 export const SECTION_IDS = [
   "accueil",
-  "apropos",
-  "services",
-  "competences",
   "realisations",
+  "services",
+  "methode",
+  "apropos",
 ];
 export const OBSERVED_SECTIONS = [...SECTION_IDS, "contact"];

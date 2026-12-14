@@ -9,7 +9,7 @@ export default function Footer({ t, inert }) {
           <a className="footer-brand" href="#accueil" aria-label={t.backHome}>
             <img
               className="footer-logo"
-              src="/logo-nagnova.png"
+              src="/logo-nagnova-web.png"
               alt="NAGNOVA DESIGNER"
               width="150"
               height="34"

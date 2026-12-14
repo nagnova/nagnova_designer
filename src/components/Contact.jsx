@@ -1,5 +1,4 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
 import {
   CONTACT_EMAIL,
   EMAILJS_PUBLIC_KEY,
@@ -50,6 +49,8 @@ export default function Contact({ t }) {
 
     setSending(true);
     try {
+      // Chargé à la demande : la bibliothèque n’alourdit pas l’ouverture du site.
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,

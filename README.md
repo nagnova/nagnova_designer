@@ -1,6 +1,19 @@
 # NAGNOVA DESIGNER
 
-Site vitrine construit avec React et Vite.
+Portfolio de NAGNOVA DESIGNER, construit avec React et Vite.
+La charte graphique V2.0 (CLAUDE.md) fait référence pour toute décision graphique.
+
+## Structure
+
+- `src/styles/tokens.css` : couleurs, typographies et échelle de texte de la charte (source unique).
+- `src/data/` : réalisations (`projects.js`), textes FR/EN (`translations.js`), coordonnées (`site.js`).
+- `src/components/` : une section par composant (Hero, Portfolio, Services, Method, About, Skills, Contact…).
+- `public/realisations/` : images WebP publiées ; `sources/realisations/` : originaux non publiés.
+- `public/favicon-*.png`, `apple-touch-icon.png`, `og-image.png`, `logo-nagnova-web.png` : variantes web générées à partir des fichiers officiels du logo.
+
+## Ajouter une réalisation
+
+Voir `sources/README.md`. Un concept personnel doit porter `concept: true` dans `src/data/projects.js` : il est alors signalé comme tel sur le site.
 
 ## Démarrage
 

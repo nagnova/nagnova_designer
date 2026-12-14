@@ -3037,3 +3037,9 @@ main:focus {
     max-width: none;
   }
 }
+
+/* Slogan officiel du footer : casse normale, sans espacement d'étiquette */
+.footer-tagline {
+  letter-spacing: 0;
+  font-size: 14px;
+}

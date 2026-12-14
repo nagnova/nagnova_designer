@@ -74,7 +74,7 @@ export default function Header({
       <a className="brand" href="#accueil" aria-label={t.homeLabel}>
         <img
           className="brand-logo"
-          src="/logo-nagnova.png"
+          src="/logo-nagnova-web.png"
           alt="NAGNOVA DESIGNER"
           width="190"
           height="44"

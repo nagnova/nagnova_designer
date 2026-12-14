@@ -1,0 +1,56 @@
+/*
+ * NAGNOVA DESIGNER — variables de design (charte graphique V2.0)
+ * Source unique des couleurs, typographies et rythmes du site.
+ * Ne pas ajouter de nouvelle couleur principale : seuls le rouge, le noir
+ * et le blanc portent l'identité ; les gris servent aux bordures,
+ * séparateurs, fonds secondaires et textes secondaires.
+ */
+:root {
+  /* Couleurs officielles */
+  --color-red: #e50914; /* Rouge NAGNOVA : accent, action, énergie */
+  --color-black: #0a0a0a; /* Noir profond : titres, structure, contraste */
+  --color-white: #ffffff; /* Blanc : lisibilité, respiration */
+
+  /* Variante d'état du rouge (survol et appui uniquement, jamais en aplat) */
+  --color-red-pressed: #c40710;
+
+  /* Gris neutres (sans teinte) */
+  --gray-50: #f5f5f5;
+  --gray-100: #ebebeb;
+  --gray-200: #dcdcdc;
+  --gray-300: #c2c2c2;
+  --gray-400: #a3a3a3;
+  --gray-500: #6b6b6b; /* texte secondaire : contraste AA sur blanc et gris-50 */
+  --gray-600: #525252;
+  --gray-700: #333333;
+  --gray-800: #262626;
+  --gray-900: #141414; /* surfaces sombres secondaires */
+
+  /* Rôles */
+  --ink: var(--color-black);
+  --red: var(--color-red);
+  --paper: var(--gray-50);
+  --line: var(--gray-100);
+  --muted: var(--gray-500);
+  --focus-ring: var(--color-red);
+  --shadow-soft: 0 14px 32px rgb(10 10 10 / 6%);
+
+  /* Typographies officielles */
+  --font-display: "Montserrat", sans-serif; /* ExtraBold : titres, messages forts */
+  --font-ui: "Poppins", sans-serif; /* Medium : sous-titres, catégories, boutons */
+  --font-body: "Inter", sans-serif; /* Regular / SemiBold : textes, données */
+  --weight-display: 800;
+  --weight-ui: 500;
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  /* Échelle de texte */
+  --text-min: 12px; /* annotations : jamais en dessous */
+  --text-body: 16px;
+  --text-lead: clamp(16px, 1.3vw, 18px);
+
+  /* Mise en page et mouvement */
+  --content-width: 1160px;
+  --site-header-height: 78px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

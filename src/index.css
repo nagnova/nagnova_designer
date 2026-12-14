@@ -1,15 +1,14 @@
+@import "./styles/tokens.css";
+
 :root {
-  font-family: "Inter", sans-serif;
-  color: #0a0a0a;
-  background: #ffffff;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  color: var(--ink);
+  background: var(--color-white);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  --color-black: #0a0a0a;
-  --color-red: #e50914;
-  --color-white: #ffffff;
 }
 
 * {
@@ -30,13 +29,23 @@ body,
 button,
 input,
 textarea {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
 }
 
 h1,
 h2,
 h3 {
-  font-family: "Montserrat", sans-serif;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+}
+
+h4 {
+  font-weight: var(--weight-ui);
+}
+
+strong,
+b {
+  font-weight: var(--weight-strong);
 }
 
 a {
@@ -49,8 +58,8 @@ a {
 }
 
 ::selection {
-  color: #ffffff;
-  background: #e50914;
+  color: var(--color-white);
+  background: var(--red);
 }
 
 /* Mise en page responsive */

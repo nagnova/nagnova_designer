@@ -1281,7 +1281,6 @@ function App() {
                 height="300"
                 fetchPriority="high"
               />
-              <span className="visual-logo-grid" />
             </div>
             <div className="visual-label visual-label-bottom">
               <span>{t.strategy}</span>

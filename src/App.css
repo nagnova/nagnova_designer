@@ -1,14 +1,3 @@
-﻿:root {
-  --ink: #0a0a0a;
-  --muted: #6c6b69;
-  --paper: #f6f5f2;
-  --line: #e7e5e1;
-  --red: #e50914;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --content-width: 1160px;
-  --site-header-height: 78px;
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
@@ -30,7 +19,7 @@ main {
   justify-content: space-between;
   gap: 32px;
   background: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+  border-bottom: 1px solid rgb(10 10 10 / 8%);
   backdrop-filter: blur(14px);
 }
 
@@ -93,11 +82,11 @@ main {
 }
 .navigation a,
 .site-footer a {
-  color: #393836;
+  color: var(--gray-700);
   text-decoration: none;
   font-size: 13px;
-  font-weight: 600;
-  font-family: "Poppins", sans-serif;
+  font-weight: var(--weight-ui);
+  font-family: var(--font-ui);
   transition:
     color 180ms ease,
     background 180ms ease,
@@ -117,10 +106,10 @@ main {
 .navigation .nav-contact:hover {
   transform: translateY(-2px);
   background: var(--red);
-  color: #ffffff;
+  color: var(--color-white);
 }
 .navigation .nav-contact:hover span {
-  color: #ffffff;
+  color: var(--color-white);
 }
 .nav-contact span,
 .button span {
@@ -139,7 +128,7 @@ main {
   border-radius: 5px;
   background: #fff;
   color: var(--ink);
-  font: 600 12px "Poppins", sans-serif;
+  font: var(--weight-ui) 12px var(--font-ui);
   cursor: pointer;
 }
 .language-toggle:hover,
@@ -149,7 +138,7 @@ main {
 }
 .nav-contact span {
   margin-left: 8px;
-  color: #ff4650;
+  color: var(--color-white);
 }
 
 .hero {
@@ -205,15 +194,16 @@ main {
   align-items: center;
   gap: 10px;
   margin: 0 0 22px;
-  color: #777570;
-  font-size: 11px;
-  font-weight: 750;
+  color: var(--gray-500);
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 2px;
   line-height: 1.5;
 }
 .hero .eyebrow,
 .about-section .eyebrow {
-  color: #c9c7c3;
+  color: var(--gray-400);
 }
 .red-dot {
   width: 8px;
@@ -227,8 +217,8 @@ main {
 .about-inner h2,
 .contact-section h2 {
   margin: 0;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
   letter-spacing: -1.7px;
   line-height: 1.08;
 }
@@ -257,7 +247,7 @@ main {
   border: 1px solid transparent;
   border-radius: 4px;
   text-decoration: none;
-  font: 600 13px/1.2 "Poppins", sans-serif;
+  font: var(--weight-ui) 13px/1.2 var(--font-ui);
   cursor: pointer;
   transition:
     transform 200ms var(--ease-out),
@@ -272,24 +262,22 @@ main {
   border-color: var(--red);
   background: var(--red);
   color: #fff;
-  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.16);
 }
 .button-primary:hover {
-  border-color: #c40710;
-  background: #c40710;
-  box-shadow: 0 10px 24px rgba(229, 9, 20, 0.25);
+  border-color: var(--color-red-pressed);
+  background: var(--color-red-pressed);
 }
 .button-secondary {
-  border-color: #5a5957;
+  border-color: var(--gray-600);
   background: transparent;
   color: #fff;
 }
 .button-secondary:hover {
-  border-color: #92908d;
-  background: #242424;
+  border-color: var(--gray-400);
+  background: var(--gray-800);
 }
 .button:focus-visible {
-  outline: 3px solid #ff7580;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 .hero-note {
@@ -297,9 +285,10 @@ main {
   align-items: center;
   gap: 12px;
   margin-top: 42px;
-  color: #9b9995;
-  font-size: 10px;
-  font-weight: 700;
+  color: var(--gray-400);
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 1.5px;
 }
 .note-line {
@@ -314,12 +303,7 @@ main {
   display: grid;
   place-items: center;
   isolation: isolate;
-  background: radial-gradient(
-    ellipse at 50% 48%,
-    #292827 0,
-    #191918 58%,
-    #141414 100%
-  );
+  background: var(--gray-900);
   overflow: hidden;
 }
 .hero-visual::before,
@@ -327,7 +311,7 @@ main {
   position: absolute;
   z-index: -1;
   content: "";
-  border: 1px solid #ffffff0c;
+  border: 1px solid rgb(255 255 255 / 4%);
   border-radius: 50%;
 }
 .hero-visual::before {
@@ -344,16 +328,17 @@ main {
   inset: 0;
   opacity: 0.25;
   background-image:
-    linear-gradient(#ffffff0b 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .visual-label {
   position: absolute;
   z-index: 2;
-  color: #bcbab6;
-  font-size: 10px;
-  font-weight: 700;
+  color: var(--gray-400);
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 2px;
 }
 .visual-label-top {
@@ -387,24 +372,6 @@ main {
   height: 88%;
   object-fit: contain;
   mix-blend-mode: screen;
-  filter: drop-shadow(0 14px 28px #0006);
-}
-.visual-logo-grid {
-  position: absolute;
-  z-index: 2;
-  inset: 6%;
-  opacity: 0.12;
-  pointer-events: none;
-  background-image:
-    linear-gradient(#fff 1px, transparent 1px),
-    linear-gradient(90deg, #fff 1px, transparent 1px);
-  background-size: 14px 14px;
-  mix-blend-mode: screen;
-  mask-image: url("/LG-n-noir-03.png");
-  mask-mode: luminance;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
 }
 
 /* Animation douce de la composition graphique du hero */
@@ -447,16 +414,10 @@ main {
 @keyframes logo-float {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(-0.8deg) scale(1);
-  }
-  25% {
-    transform: translate3d(4px, -9px, 0) rotate(0) scale(1.02);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -18px, 0) rotate(2deg) scale(1.05);
-  }
-  75% {
-    transform: translate3d(-4px, -9px, 0) rotate(0) scale(1.02);
+    transform: translate3d(0, -12px, 0);
   }
 }
 
@@ -501,7 +462,7 @@ main {
   padding-left: 18px;
   border-left: 2px solid var(--red);
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-lead);
   line-height: 1.75;
 }
 .service-grid {
@@ -527,8 +488,8 @@ main {
 }
 .service-card:hover {
   transform: translateY(-4px);
-  border-color: #d7aaa9;
-  box-shadow: 0 16px 34px #1d17140d;
+  border-color: var(--gray-300);
+  box-shadow: var(--shadow-soft);
 }
 .service-card:focus-within,
 .skill-card:focus-within {
@@ -543,10 +504,11 @@ main {
 .service-number {
   color: var(--red);
   font-size: 13px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
 }
 .service-arrow {
-  color: #a5a29d;
+  color: var(--gray-400);
   font-size: 21px;
   transition:
     color 180ms ease,
@@ -558,29 +520,29 @@ main {
 }
 .service-tag {
   margin: 0 0 9px;
-  color: #797773;
-  font-size: 10px;
-  font-weight: 750;
+  color: var(--gray-500);
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 1.8px;
 }
 .service-card h3 {
   margin: 0 0 10px;
   color: var(--ink);
   font:
-    700 21px/1.3 "Montserrat",
-    sans-serif;
+    var(--weight-display) 21px/1.3 var(--font-display);
 }
 .service-description {
   max-width: 490px;
   margin: 0;
-  color: #66635f;
-  font-size: 14px;
+  color: var(--gray-500);
+  font-size: var(--text-body);
   line-height: 1.75;
 }
 
 .skills-section {
   padding: 72px 0 78px;
-  background: #efeeeb;
+  background: var(--paper);
 }
 .skills-grid {
   display: grid;
@@ -597,7 +559,7 @@ main {
   padding: 22px 20px;
   display: flex;
   flex-direction: column;
-  border: 1px solid #e2dfda;
+  border: 1px solid var(--gray-100);
   border-radius: 8px;
   background: #fff;
   transition:
@@ -607,8 +569,8 @@ main {
 }
 .skill-card:hover {
   transform: translateY(-4px);
-  border-color: #d7aaa9;
-  box-shadow: 0 14px 30px #1d17140d;
+  border-color: var(--gray-300);
+  box-shadow: var(--shadow-soft);
 }
 .skill-number {
   transition: transform 220ms var(--ease-out);
@@ -620,25 +582,27 @@ main {
   margin-bottom: 24px;
   color: var(--red);
   font-size: 12px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
 }
 .skill-card h3 {
   margin: 0 0 10px;
   color: var(--ink);
-  font: 700 18px/1.35 "Montserrat", sans-serif;
+  font: var(--weight-display) 18px/1.35 var(--font-display);
 }
 .skill-card p {
   margin: 0;
-  color: #66635f;
-  font-size: 13px;
+  color: var(--gray-500);
+  font-size: var(--text-body);
   line-height: 1.7;
 }
 .skill-tools {
   margin-top: auto;
   padding-top: 18px;
-  color: #77736d;
-  font-size: 10px;
-  font-weight: 700;
+  color: var(--gray-500);
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   line-height: 1.6;
   letter-spacing: 0.3px;
 }
@@ -648,9 +612,10 @@ main {
 }
 .technology-caption {
   margin: 0 0 16px;
-  color: #77736d;
-  font-size: 10px;
-  font-weight: 750;
+  color: var(--gray-500);
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 1.7px;
   text-align: center;
 }
@@ -685,7 +650,7 @@ main {
   flex: 0 0 auto;
   align-items: center;
   gap: 10px;
-  border: 1px solid #e2dfda;
+  border: 1px solid var(--gray-100);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.9);
 }
@@ -696,32 +661,28 @@ main {
   flex: 0 0 42px;
   place-items: center;
   border-radius: 7px;
-  color: #fff;
-  font: 700 16px/1 "Inter", sans-serif;
-  letter-spacing: -0.7px;
+  background: var(--ink);
+  color: var(--color-white);
+  font: var(--weight-display) 16px/1 var(--font-display);
+  letter-spacing: -0.4px;
 }
-.technology-mark.illustrator { background: #332000; color: #ff9a00; }
-.technology-mark.indesign { background: #49021f; color: #ff4b8b; }
 .technology-mark.canva {
   border-radius: 50%;
-  background: linear-gradient(135deg, #00c4cc, #7d2ae8 55%, #ff5c8a);
-  font: italic 700 26px/1 Georgia, serif;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
 }
-.technology-mark.photoshop { background: #001e36; color: #31a8ff; }
-.technology-mark.lightroom { background: #001e36; color: #9fceff; }
-.technology-mark.premiere { background: #1e0a3c; color: #9999ff; }
-.technology-mark.after-effects { background: #1e0a3c; color: #c99aff; }
-.technology-mark.notion { background: #111; color: #fff; }
 .technology-mark.office {
-  background: conic-gradient(#f25022 0 25%, #7fba00 0 50%, #00a4ef 0 75%, #ffb900 0);
-  color: #fff;
-  font-size: 24px;
+  font-size: 22px;
 }
-.technology-mark.sage { background: #008a67; font-size: 12px; letter-spacing: -0.8px; }
+.technology-mark.sage {
+  font-size: var(--text-min);
+  letter-spacing: -0.4px;
+}
 .technology-name {
-  color: #33312e;
+  color: var(--gray-700);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: var(--weight-strong);
   white-space: nowrap;
 }
 @keyframes technology-scroll {
@@ -775,7 +736,7 @@ main {
   border-radius: var(--portrait-radius);
   background: var(--ink);
   color: rgb(255 255 255 / 76%);
-  font: 500 12px/1.6 "Poppins", sans-serif;
+  font: var(--weight-ui) 12px/1.6 var(--font-ui);
   text-align: center;
 }
 .about-photo {
@@ -804,12 +765,12 @@ main {
   box-shadow: 0 12px 28px rgb(0 0 0 / 22%);
 }
 .about-photo-badge strong {
-  font: 800 36px/1 "Montserrat", sans-serif;
+  font: var(--weight-display) 36px/1 var(--font-display);
   letter-spacing: -1.5px;
 }
 .about-photo-badge span {
   margin-top: 5px;
-  font: 600 8px/1.3 "Poppins", sans-serif;
+  font: var(--weight-ui) var(--text-min)/1.3 var(--font-ui);
   letter-spacing: 1px;
 }
 .about-photo-fallback {
@@ -834,7 +795,7 @@ main {
   place-items: center;
   border: 1px solid rgb(229 9 20 / 55%);
   border-radius: 50%;
-  background: #0a0a0a;
+  background: var(--ink);
   color: var(--red);
 }
 .about-photo-icon svg {
@@ -852,13 +813,13 @@ main {
 .about-editorial-label {
   margin: 0 0 16px;
   color: var(--red);
-  font: 600 11px/1.4 "Poppins", sans-serif;
+  font: var(--weight-ui) var(--text-min)/1.4 var(--font-ui);
   letter-spacing: 2.5px;
 }
 .about-editorial-title {
   margin: 0;
   color: #fff;
-  font: 800 clamp(40px, 5.1vw, 70px)/0.98 "Montserrat", sans-serif;
+  font: var(--weight-display) clamp(40px, 5.1vw, 70px)/0.98 var(--font-display);
   letter-spacing: -2.5px;
   text-wrap: balance;
 }
@@ -871,7 +832,7 @@ main {
 .about-name {
   margin: 0;
   color: #fff;
-  font: 800 clamp(20px, 2vw, 25px)/1.25 "Montserrat", sans-serif;
+  font: var(--weight-display) clamp(20px, 2vw, 25px)/1.25 var(--font-display);
 }
 .about-identity {
   margin-top: 20px;
@@ -879,18 +840,18 @@ main {
 .about-role {
   margin: 4px 0 0;
   color: var(--red);
-  font: 500 14px/1.5 "Poppins", sans-serif;
+  font: var(--weight-ui) 14px/1.5 var(--font-ui);
 }
 .about-bio-text {
   margin: 16px 0 0;
   color: rgb(255 255 255 / 76%);
-  font-size: 14px;
+  font-size: var(--text-lead);
   line-height: 1.65;
 }
 .about-mantra {
   margin: 17px 0 0;
   color: #fff;
-  font: 700 14px/1.5 "Montserrat", sans-serif;
+  font: var(--weight-display) 14px/1.5 var(--font-display);
 }
 .about-mantra span {
   color: var(--red);
@@ -904,12 +865,12 @@ main {
 .about-expertise h3 {
   margin: 0;
   color: #fff;
-  font: 600 16px/1.4 "Poppins", sans-serif;
+  font: var(--weight-ui) 16px/1.4 var(--font-ui);
 }
 .about-vision p {
   margin: 5px 0 0;
   color: rgb(255 255 255 / 72%);
-  font-size: 13px;
+  font-size: var(--text-body);
   line-height: 1.65;
 }
 .about-cta {
@@ -927,13 +888,13 @@ main {
 .about-method-eyebrow {
   margin: 0;
   color: rgb(255 255 255 / 76%);
-  font: 500 10px/1.5 "Poppins", sans-serif;
+  font: var(--weight-ui) var(--text-min)/1.5 var(--font-ui);
   letter-spacing: 2.4px;
 }
 .about-method-heading h3 {
   margin: 9px 0 0;
   color: #fff;
-  font: 800 clamp(28px, 3.5vw, 40px)/1.15 "Montserrat", sans-serif;
+  font: var(--weight-display) clamp(28px, 3.5vw, 40px)/1.15 var(--font-display);
   letter-spacing: -0.8px;
 }
 .about-method-grid {
@@ -968,7 +929,7 @@ main {
 }
 .about-method-number {
   color: rgb(255 255 255 / 17%);
-  font: 800 64px/1 "Montserrat", sans-serif;
+  font: var(--weight-display) 64px/1 var(--font-display);
   letter-spacing: -3px;
 }
 .about-method-dot {
@@ -987,13 +948,13 @@ main {
 .about-method-copy h4 {
   margin: 9px 0 8px;
   color: #fff;
-  font: 500 16px/1.35 "Poppins", sans-serif;
+  font: var(--weight-ui) 16px/1.35 var(--font-ui);
 }
 .about-method-copy p {
   max-width: 270px;
   margin: 0;
   color: rgb(255 255 255 / 76%);
-  font-size: 13px;
+  font-size: var(--text-body);
   line-height: 1.75;
 }
 @media (max-width: 960px) {
@@ -1047,8 +1008,8 @@ main {
   border: 1px solid rgb(255 255 255 / 13%);
   border-radius: 5px;
   background: rgb(255 255 255 / 3%);
-  color: #e7e5e2;
-  font: 500 12px/1.4 "Poppins", sans-serif;
+  color: var(--gray-100);
+  font: var(--weight-ui) 12px/1.4 var(--font-ui);
   white-space: nowrap;
 }
 .about-expertise li::before {
@@ -1104,7 +1065,7 @@ main {
     font-size: 30px;
   }
   .about-photo-badge span {
-    font-size: 8px;
+    font-size: var(--text-min);
     letter-spacing: 0.6px;
   }
   .about-editorial-label {
@@ -1122,7 +1083,7 @@ main {
   }
   .about-bio-text {
     margin-top: 14px;
-    font-size: 15px;
+    font-size: var(--text-lead);
     line-height: 1.65;
   }
   .about-mantra {
@@ -1137,7 +1098,7 @@ main {
     font-size: 17px;
   }
   .about-vision p {
-    font-size: 14px;
+    font-size: var(--text-body);
     line-height: 1.6;
   }
   .about-cta {
@@ -1172,7 +1133,7 @@ main {
     font-size: 15px;
   }
   .about-method-copy p {
-    font-size: 13px;
+    font-size: var(--text-body);
     line-height: 1.55;
   }
   .about-expertise {
@@ -1237,7 +1198,7 @@ main {
   max-width: 490px;
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-lead);
   line-height: 1.85;
 }
 .contact-actions {
@@ -1249,7 +1210,7 @@ main {
 .contact-actions .button-secondary {
   min-height: 43px;
   padding: 11px 15px;
-  border-color: #d2cfca;
+  border-color: var(--gray-300);
   color: var(--ink);
 }
 .contact-actions .button-secondary:hover {
@@ -1264,25 +1225,23 @@ main {
   border: 1px solid var(--line);
   border-radius: 9px;
   background: #fff;
-  box-shadow: 0 18px 48px #1d17140a;
+  box-shadow: 0 18px 48px rgb(10 10 10 / 4%);
 }
 .contact-form label {
   margin-top: 7px;
-  color: #2c2b29;
+  color: var(--gray-700);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 .contact-form input,
 .contact-form textarea {
   width: 100%;
   padding: 12px 13px;
-  border: 1px solid #dedbd6;
+  border: 1px solid var(--gray-100);
   border-radius: 5px;
   background: #fff;
   color: var(--ink);
-  font:
-    14px/1.55 "Inter",
-    sans-serif;
+  font: var(--weight-body) var(--text-body)/1.55 var(--font-body);
   resize: vertical;
   transition:
     border-color 180ms ease,
@@ -1290,13 +1249,13 @@ main {
 }
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #aaa7a1;
+  color: var(--gray-400);
 }
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: var(--red);
   outline: none;
-  box-shadow: 0 0 0 3px #e5091414;
+  box-shadow: 0 0 0 3px rgb(229 9 20 / 8%);
 }
 .contact-form input:focus-visible,
 .contact-form textarea:focus-visible {
@@ -1318,16 +1277,19 @@ main {
   line-height: 1.6;
 }
 .form-feedback.success {
-  color: #176b36;
+  padding-left: 12px;
+  border-left: 3px solid var(--ink);
 }
 .form-feedback.error {
-  color: #b00012;
+  padding-left: 12px;
+  border-left: 3px solid var(--red);
 }
 .form-fallback {
   display: inline-block;
   margin-top: 8px;
-  color: #a3000a;
-  font-weight: 700;
+  color: var(--ink);
+  text-decoration-color: var(--red);
+  font-weight: var(--weight-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1357,9 +1319,10 @@ main {
 }
 .footer-tagline {
   margin: 0;
-  color: #85817b;
-  font-size: 10px;
-  font-weight: 700;
+  color: var(--gray-500);
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 1.2px;
 }
 .footer-navigation {
@@ -1369,7 +1332,7 @@ main {
   gap: 8px 20px;
 }
 .site-footer .footer-navigation a {
-  font-size: 11px;
+  font-size: var(--text-min);
 }
 .footer-actions {
   display: flex;
@@ -1386,11 +1349,11 @@ main {
   border-radius: 4px;
   background: var(--red);
   color: #fff;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--text-min);
+  font-weight: var(--weight-ui);
 }
 .site-footer .footer-contact:hover {
-  background: #c40710;
+  background: var(--color-red-pressed);
   color: #fff;
   transform: translateY(-2px);
 }
@@ -1405,8 +1368,8 @@ main {
 }
 .footer-bottom p {
   margin: 0;
-  color: #85817b;
-  font-size: 11px;
+  color: var(--gray-500);
+  font-size: var(--text-min);
 }
 .footer-social {
   display: flex;
@@ -1414,7 +1377,7 @@ main {
   gap: 6px 18px;
 }
 .site-footer .footer-social a {
-  font-size: 11px;
+  font-size: var(--text-min);
 }
 
 @media (max-width: 760px) {
@@ -1437,7 +1400,7 @@ main {
   }
   .about-editorial-label {
     margin-bottom: 10px;
-    font-size: 10px;
+    font-size: var(--text-min);
     letter-spacing: 2px;
   }
   .about-identity {
@@ -1453,7 +1416,7 @@ main {
     padding: 58px 0 64px;
   }
   .about-bio-text {
-    font-size: 14px;
+    font-size: var(--text-lead);
     line-height: 1.65;
   }
   .about-mantra {
@@ -1464,7 +1427,7 @@ main {
     font-size: 16px;
   }
   .about-vision p {
-    font-size: 14px;
+    font-size: var(--text-body);
     line-height: 1.6;
   }
   .about-method-heading h3 {
@@ -1474,7 +1437,7 @@ main {
     font-size: 15px;
   }
   .about-method-copy p {
-    font-size: 13px;
+    font-size: var(--text-body);
     line-height: 1.6;
   }
   .about-photo-badge {
@@ -1716,7 +1679,7 @@ main {
     font-size: 18px;
   }
   .service-description {
-    font-size: 13px;
+    font-size: var(--text-body);
   }
   .skills-section {
     padding: 64px 0 70px;
@@ -1854,7 +1817,7 @@ main {
   border-radius: 4px;
   background: var(--red);
   color: #fff;
-  font: 600 13px/1.2 "Poppins", sans-serif;
+  font: var(--weight-ui) 13px/1.2 var(--font-ui);
   text-decoration: none;
   transform: translateY(-160%);
   transition: transform 180ms var(--ease-out);
@@ -1896,12 +1859,12 @@ main:focus {
   gap: 4px 10px;
   margin: 22px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 .contact-direct a {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   text-decoration: underline;
   text-decoration-color: var(--red);
   text-underline-offset: 4px;
@@ -1933,7 +1896,7 @@ main:focus {
   color: #fff;
 }
 .portfolio-section .eyebrow {
-  color: #c9c7c3;
+  color: var(--gray-400);
 }
 
 /* En-tête */
@@ -1945,14 +1908,15 @@ main:focus {
 }
 .portfolio-header h2 {
   margin: 0;
-  font: 800 clamp(44px, 6.4vw, 88px)/0.95 "Montserrat", sans-serif;
+  font: var(--weight-display) clamp(44px, 6.4vw, 88px)/0.95 var(--font-display);
   letter-spacing: -0.045em;
 }
 .portfolio-total {
   margin-left: 0.18em;
   color: var(--red);
   font-size: 0.26em;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
   letter-spacing: 0;
   vertical-align: super;
 }
@@ -1960,7 +1924,7 @@ main:focus {
   max-width: 340px;
   margin: 0 0 6px;
   color: var(--pf-muted);
-  font-size: 14px;
+  font-size: var(--text-lead);
   line-height: 1.75;
 }
 
@@ -1988,7 +1952,7 @@ main:focus {
   border: 0;
   background: none;
   color: var(--pf-muted);
-  font: 600 14px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) 14px/1 var(--font-ui);
   cursor: pointer;
   transition: color 180ms ease;
 }
@@ -2006,8 +1970,8 @@ main:focus {
 }
 .portfolio-filter sup {
   color: var(--red);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--text-min);
+  font-weight: var(--weight-ui);
 }
 .portfolio-filter:hover,
 .portfolio-filter[aria-pressed="true"] {
@@ -2024,8 +1988,9 @@ main:focus {
 .portfolio-hint {
   margin: 0;
   color: rgb(255 255 255 / 40%);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }
@@ -2063,7 +2028,7 @@ main:focus {
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 6px;
-  background: #161616;
+  background: var(--gray-900);
 }
 .portfolio-media img {
   display: block;
@@ -2092,7 +2057,7 @@ main:focus {
   border-radius: 999px;
   background: var(--red);
   color: #fff;
-  font: 600 12px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) 12px/1 var(--font-ui);
   transform: translateY(10px);
   transition: transform 340ms var(--ease-out);
 }
@@ -2105,7 +2070,7 @@ main:focus {
 .portfolio-index {
   flex: 0 0 auto;
   color: var(--red);
-  font: 700 11px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) var(--text-min)/1 var(--font-ui);
   letter-spacing: 1px;
 }
 .portfolio-text {
@@ -2115,13 +2080,14 @@ main:focus {
 }
 .portfolio-title {
   color: #fff;
-  font: 700 16px/1.3 "Montserrat", sans-serif;
+  font: var(--weight-display) 16px/1.3 var(--font-display);
   transition: color 180ms ease;
 }
 .portfolio-category {
   color: var(--pf-muted);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }
@@ -2136,7 +2102,7 @@ main:focus {
     transform: none;
   }
   .portfolio-card:hover .portfolio-title {
-    color: #ff4650;
+    color: var(--color-white);
   }
 }
 .portfolio-card:focus-visible {
@@ -2166,7 +2132,7 @@ main:focus {
 }
 .portfolio-cta p {
   margin: 0;
-  font: 800 clamp(24px, 3vw, 38px)/1.1 "Montserrat", sans-serif;
+  font: var(--weight-display) clamp(24px, 3vw, 38px)/1.1 var(--font-display);
   letter-spacing: -0.03em;
 }
 
@@ -2184,7 +2150,7 @@ main:focus {
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 10%);
   border-radius: 12px;
-  background: #0f0f0f;
+  background: var(--gray-900);
   color: #fff;
   box-shadow: 0 30px 100px rgb(0 0 0 / 50%);
 }
@@ -2194,7 +2160,7 @@ main:focus {
   animation: pf-lightbox-in 280ms var(--ease-out) both;
 }
 .portfolio-lightbox::backdrop {
-  background: rgb(5 5 5 / 82%);
+  background: rgb(10 10 10 / 82%);
   backdrop-filter: blur(8px);
   animation: pf-fade-in 220ms ease-out both;
 }
@@ -2214,7 +2180,7 @@ main:focus {
 .portfolio-lightbox-counter {
   margin: 0;
   color: rgb(255 255 255 / 50%);
-  font: 600 12px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) 12px/1 var(--font-ui);
   letter-spacing: 1.5px;
 }
 .portfolio-lightbox-counter strong {
@@ -2226,7 +2192,7 @@ main:focus {
   place-items: center;
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 50%;
-  background: rgb(20 20 20 / 80%);
+  background: rgb(10 10 10 / 80%);
   color: #fff;
   cursor: pointer;
   transition:
@@ -2237,7 +2203,7 @@ main:focus {
 .portfolio-lightbox-close {
   width: 42px;
   height: 42px;
-  font: 300 26px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) 26px/1 var(--font-ui);
 }
 .portfolio-lightbox-close:hover {
   border-color: var(--red);
@@ -2324,7 +2290,7 @@ main:focus {
   gap: 2px;
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 999px;
-  background: rgb(15 15 15 / 82%);
+  background: rgb(10 10 10 / 82%);
   backdrop-filter: blur(10px);
   transform: translateX(-50%);
   box-shadow: 0 10px 30px rgb(0 0 0 / 40%);
@@ -2338,7 +2304,7 @@ main:focus {
   border-radius: 50%;
   background: transparent;
   color: #fff;
-  font: 400 22px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) 22px/1 var(--font-ui);
   cursor: pointer;
   transition:
     background 160ms ease,
@@ -2372,7 +2338,7 @@ main:focus {
 .zoom-level {
   min-width: 52px;
   color: #fff;
-  font: 600 12px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) 12px/1 var(--font-ui);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -2381,7 +2347,7 @@ main:focus {
   top: 50%;
   width: 48px;
   height: 48px;
-  font: 500 18px/1 "Poppins", sans-serif;
+  font: var(--weight-ui) 18px/1 var(--font-ui);
   transform: translateY(-50%);
 }
 .portfolio-lightbox-nav.is-prev {
@@ -2411,19 +2377,20 @@ main:focus {
   grid-row: span 2;
   margin: 0;
   color: var(--red);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--text-min);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
   letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 .portfolio-lightbox-caption h2 {
   margin: 0;
-  font: 700 clamp(17px, 2vw, 21px)/1.3 "Montserrat", sans-serif;
+  font: var(--weight-display) clamp(17px, 2vw, 21px)/1.3 var(--font-display);
 }
 .portfolio-lightbox-description {
   margin: 0;
   color: rgb(255 255 255 / 62%);
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.55;
 }
 @keyframes pf-lightbox-in {
@@ -2500,7 +2467,7 @@ main:focus {
     border-radius: 0;
   }
   .portfolio-lightbox-hint {
-    font-size: 11px;
+    font-size: var(--text-min);
   }
   .portfolio-lightbox-nav {
     z-index: 2;
@@ -2538,7 +2505,7 @@ main:focus {
     font-size: 13px;
   }
   .portfolio-category {
-    font-size: 9px;
+    font-size: var(--text-min);
     letter-spacing: 0.8px;
   }
   .portfolio-cta .button {
@@ -2621,7 +2588,7 @@ main:focus {
 .about-bio-text,
 .about-mantra,
 .contact-copy > p:not(.eyebrow) {
-  font-size: 16px;
+  font-size: var(--text-lead);
 }
 
 /* Texte secondaire */
@@ -2631,7 +2598,7 @@ main:focus {
 .about-role,
 .portfolio-lightbox-description,
 .contact-copy > p.contact-direct {
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 
 /* Interface : menus, boutons, filtres, formulaire */
@@ -2677,7 +2644,7 @@ main:focus {
   font-size: 12px;
 }
 .about-photo-badge span {
-  font-size: 11px;
+  font-size: var(--text-min);
   letter-spacing: 0.6px;
 }
 
@@ -2700,7 +2667,7 @@ main:focus {
   }
 }
 .portfolio-filter sup {
-  font-size: 11px;
+  font-size: var(--text-min);
 }
 
 /* Petits ordinateurs / tablettes en paysage : menu compact */
@@ -2813,7 +2780,7 @@ main:focus {
     align-items: center;
     gap: 18px;
     color: #fff;
-    font: 700 clamp(26px, 7.4vw, 36px)/1.1 "Montserrat", sans-serif;
+    font: var(--weight-display) clamp(26px, 7.4vw, 36px)/1.1 var(--font-display);
     letter-spacing: -0.025em;
   }
   .navigation .nav-links a::after {
@@ -2824,7 +2791,7 @@ main:focus {
     width: 26px;
     flex: 0 0 26px;
     color: rgb(255 255 255 / 40%);
-    font: 600 12px/1 "Poppins", sans-serif;
+    font: var(--weight-ui) 12px/1 var(--font-ui);
     letter-spacing: 1px;
   }
   .nav-label {
@@ -2891,7 +2858,7 @@ main:focus {
     border-radius: 999px;
     background: transparent;
     color: rgb(255 255 255 / 70%);
-    font: 600 14px/1 "Poppins", sans-serif;
+    font: var(--weight-ui) 14px/1 var(--font-ui);
     cursor: pointer;
     transition:
       background 180ms ease,

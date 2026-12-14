@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { categoryCounts, projects } from "../data/projects.js";
-import { LIGHTBOX_STATE } from "../data/site.js";
+import { LIGHTBOX_STATE, PORTFOLIO_FILTER_EVENT } from "../data/site.js";
 import useColumnCount from "../hooks/useColumnCount.js";
 import { pad2 } from "../lib/format.js";
 import { distributeInColumns } from "../lib/masonry.js";
@@ -53,6 +53,15 @@ export default function Portfolio({ t, language }) {
     setClosingProject(false);
     releaseHistoryEntry();
   };
+
+  // Filtre demandé depuis une autre section (ex. « Voir des exemples »).
+  useEffect(() => {
+    const onFilter = (event) => {
+      if (event.detail in categoryCounts) setCategory(event.detail);
+    };
+    window.addEventListener(PORTFOLIO_FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(PORTFOLIO_FILTER_EVENT, onFilter);
+  }, []);
 
   useEffect(() => {
     if (activeIndex === null) return undefined;

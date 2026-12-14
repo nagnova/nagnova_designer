@@ -39,7 +39,7 @@ export default function Footer({ t, inert }) {
           © {CURRENT_YEAR} NAGNOVA. {t.footer}
         </p>
         <nav className="footer-social" aria-label={t.socialNav}>
-          <SocialLinks />
+          <SocialLinks whatsappMessage={t.whatsappMessage} />
         </nav>
       </div>
     </footer>

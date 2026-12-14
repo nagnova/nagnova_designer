@@ -165,7 +165,7 @@ export default function Header({
             ))}
           </div>
           <div className="nav-social">
-            <SocialLinks />
+            <SocialLinks whatsappMessage={t.whatsappMessage} />
           </div>
         </div>
       </nav>

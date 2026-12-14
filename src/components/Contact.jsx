@@ -5,7 +5,7 @@ import {
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID,
   FACEBOOK_URL,
-  WHATSAPP_URL,
+  whatsappLink,
 } from "../data/site.js";
 import Reveal from "./Reveal.jsx";
 
@@ -81,7 +81,7 @@ export default function Contact({ t }) {
         <div className="contact-actions">
           <a
             className="button button-secondary"
-            href={WHATSAPP_URL}
+            href={whatsappLink(t.whatsappMessage)}
             target="_blank"
             rel="noreferrer"
           >

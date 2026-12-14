@@ -1,10 +1,10 @@
-import { CONTACT_EMAIL, FACEBOOK_URL, WHATSAPP_URL } from "../data/site.js";
+import { CONTACT_EMAIL, FACEBOOK_URL, whatsappLink } from "../data/site.js";
 
 // Liens WhatsApp, Facebook et e-mail, partagés par le menu mobile et le footer.
-export default function SocialLinks() {
+export default function SocialLinks({ whatsappMessage }) {
   return (
     <>
-      <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+      <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noreferrer">
         WhatsApp
       </a>
       <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">

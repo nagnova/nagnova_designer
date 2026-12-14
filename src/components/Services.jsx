@@ -1,3 +1,4 @@
+import { PORTFOLIO_FILTER_EVENT } from "../data/site.js";
 import { pad2 } from "../lib/format.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
@@ -21,9 +22,26 @@ export default function Services({ t }) {
               </div>
               <h3>{service.title}</h3>
               <p className="service-description">{service.description}</p>
-              <a className="service-link" href="#contact">
-                {t.contact} <span aria-hidden="true">↗</span>
-              </a>
+              <div className="service-links">
+                {service.filter && (
+                  <a
+                    className="service-link"
+                    href="#realisations"
+                    onClick={() =>
+                      window.dispatchEvent(
+                        new CustomEvent(PORTFOLIO_FILTER_EVENT, {
+                          detail: service.filter,
+                        }),
+                      )
+                    }
+                  >
+                    {t.seeExamples} <span aria-hidden="true">↑</span>
+                  </a>
+                )}
+                <a className="service-link" href="#contact">
+                  {t.contact} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </article>
           </Reveal>
         ))}

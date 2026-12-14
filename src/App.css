@@ -3043,3 +3043,59 @@ main:focus {
   letter-spacing: 0;
   font-size: 14px;
 }
+
+/* =========================================================
+   Accessibilité : contraste AA des petits textes sur fond noir.
+   Le rouge (4,1:1 sur noir) reste réservé aux accents graphiques
+   et aux textes de grande taille.
+   ========================================================= */
+.portfolio-index,
+.portfolio-filter sup,
+.about-editorial-label {
+  color: var(--gray-400);
+}
+.portfolio-filter[aria-pressed="true"] sup {
+  color: var(--color-white);
+}
+.portfolio-hint {
+  color: rgb(255 255 255 / 62%);
+}
+.about-role {
+  color: rgb(255 255 255 / 80%);
+}
+.about-editorial-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.about-editorial-label::before {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--red);
+  content: "";
+}
+/* Grand texte gras : le rouge y reste lisible */
+.about-mantra {
+  font-size: clamp(19px, 1.7vw, 22px);
+  line-height: 1.35;
+}
+.portfolio-total {
+  font-size: max(19px, 0.26em);
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--gray-500);
+}
+
+/* Liens d'action des cartes de services */
+.service-links {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.service-links .service-link {
+  margin-top: 0;
+}

@@ -1,6 +1,11 @@
 // Coordonnées et réglages globaux du site NAGNOVA DESIGNER.
 export const CONTACT_EMAIL = "contact.nagnova@gmail.com";
 export const WHATSAPP_URL = "https://wa.me/261383963224";
+// Lien WhatsApp avec un premier message prérempli.
+export const whatsappLink = (message) =>
+  message ? `${WHATSAPP_URL}?text=${encodeURIComponent(message)}` : WHATSAPP_URL;
+// Événement qui applique un filtre au portfolio depuis une autre section.
+export const PORTFOLIO_FILTER_EVENT = "nagnova:portfolio-filter";
 export const FACEBOOK_URL = "https://www.facebook.com/nagnova.design";
 
 export const EMAILJS_SERVICE_ID =

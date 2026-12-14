@@ -33,11 +33,15 @@ export const translations = {
       },
       {
         tag: "PUBLICITÉ",
+        filter: "posters",
         title: "Affiches, flyers et campagnes",
         description:
           "Des supports publicitaires percutants pour annoncer une offre, un événement ou un lancement, et donner envie de vous contacter.",
       },
     ],
+    seeExamples: "Voir des exemples",
+    whatsappMessage:
+      "Bonjour NAGNOVA DESIGNER, je souhaite parler d’un projet pour mon activité.",
     complementaryTitle: "Services complémentaires",
     complementaryIntro:
       "Pour que votre image reste cohérente sur chaque support, au quotidien.",
@@ -217,11 +221,15 @@ export const translations = {
       },
       {
         tag: "ADVERTISING",
+        filter: "posters",
         title: "Posters, flyers and campaigns",
         description:
           "Striking advertising materials to announce an offer, an event or a launch, and make people want to get in touch.",
       },
     ],
+    seeExamples: "See examples",
+    whatsappMessage:
+      "Hello NAGNOVA DESIGNER, I’d like to talk about a project for my business.",
     complementaryTitle: "Additional services",
     complementaryIntro:
       "To keep your image consistent on every material, every day.",

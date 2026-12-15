@@ -49,6 +49,12 @@
   --text-body: 16px;
   --text-lead: clamp(16px, 1.3vw, 18px);
 
+  /* Échelle des titres (charte : section 24–40 px, sous-titres 18–28 px) */
+  --type-hero-max: 64px; /* titre principal du hero */
+  --type-section: clamp(30px, 3vw, 40px); /* titres de section */
+  --type-statement: clamp(20px, 2vw, 26px); /* phrases d'appel */
+  --type-subtitle: clamp(18px, 1.4vw, 20px); /* titres de cartes */
+
   /* Mise en page et mouvement */
   --content-width: 1160px;
   --site-header-height: 78px;

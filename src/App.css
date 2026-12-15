@@ -3163,3 +3163,93 @@ main:focus {
     gap: 10px;
   }
 }
+
+/* =========================================================
+   Échelle typographique unifiée (charte V2.0)
+   - Montserrat ExtraBold : titre du hero et titres de section
+   - Poppins Medium : sous-titres, titres de cartes, menu
+   Placé en fin de fichier pour remplacer les tailles éparses.
+   ========================================================= */
+
+/* Titres de section : même taille partout */
+.section-heading h2,
+.contact-section h2,
+.portfolio-header h2,
+.about-editorial-title {
+  font-size: var(--type-section);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.portfolio-total {
+  font-size: max(19px, 0.5em); /* rouge sur noir : grand texte (≥ 18,7 px gras) */
+}
+
+/* Phrases d'appel et grands chiffres */
+.portfolio-cta p {
+  font-size: var(--type-statement);
+}
+.service-extra-heading h3 {
+  font-size: clamp(22px, 2vw, 24px);
+}
+.method-number {
+  font-size: clamp(26px, 2.4vw, 32px);
+}
+.about-photo-badge strong {
+  font-size: 30px;
+}
+
+/* Titres de cartes : sous-titres en Poppins Medium */
+.service-card h3,
+.skill-card h3,
+.method-step h3 {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
+  font-size: var(--type-subtitle);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.portfolio-title {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
+  font-size: 16px;
+}
+
+/* Titre du hero : un peu plus mesuré */
+.hero h1 {
+  font-size: clamp(38px, 10vw, var(--type-hero-max));
+}
+@media (min-width: 721px) {
+  .hero h1 {
+    font-size: clamp(40px, 5.4vw, var(--type-hero-max));
+  }
+}
+@media (min-width: 961px) {
+  .hero h1 {
+    font-size: clamp(40px, min(5vw, calc(var(--hero-space) * 0.09)), var(--type-hero-max));
+  }
+}
+@media (max-width: 720px) and (max-height: 700px) {
+  .hero h1 {
+    font-size: clamp(34px, 9.4vw, 40px);
+  }
+}
+
+/* Menu burger : même famille et même graisse que le menu desktop */
+@media (max-width: 960px) {
+  .navigation .nav-links a {
+    min-height: 56px;
+    font: var(--weight-ui) 20px/1.2 var(--font-ui);
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 960px) and (max-height: 700px) {
+  .navigation .nav-links a {
+    min-height: 50px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .portfolio-title {
+    font-size: 15px;
+  }
+}

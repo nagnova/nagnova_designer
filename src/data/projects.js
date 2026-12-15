@@ -1,4 +1,12 @@
 // Réalisations réelles du studio : ne jamais y ajouter de projet fictif.
+//
+// Champs d'un projet :
+// - image, width, height : visuel de couverture (public/realisations/ et hd/).
+// - gallery (facultatif) : autres visuels du même projet.
+// - fr / en : [titre, description].
+// - details (facultatif) : { fr: { objective, solution }, en: { … } }.
+//   À remplir uniquement avec des informations réelles ; la fiche du projet
+//   n'affiche ces rubriques que si elles sont renseignées.
 export const projects = [
   {
     id: "new-years",
@@ -27,18 +35,20 @@ export const projects = [
     ],
   },
   {
-    id: "brochure-asaf-recto",
+    id: "brochure-asaf",
     image: "brochure-esaf-recto.webp",
     width: 1600,
     height: 1131,
     category: "print",
+    // Visuels supplémentaires affichés dans la fiche du projet.
+    gallery: [{ image: "brochure-esaf-verso.webp", width: 1600, height: 1131 }],
     fr: [
-      "Brochure ASAF — recto",
-      "Dépliant trois volets pour l’Association Sainte Fatima.",
+      "Brochure ASAF",
+      "Dépliant trois volets (recto et verso) pour l’Association Sainte Fatima, avec la présentation de ses axes d’action.",
     ],
     en: [
-      "ASAF brochure — front",
-      "Tri-fold brochure for the Sainte Fatima Association.",
+      "ASAF brochure",
+      "Tri-fold brochure (front and back) for the Sainte Fatima Association, presenting its areas of action.",
     ],
   },
   {
@@ -100,21 +110,6 @@ export const projects = [
     category: "social",
     fr: ["Social Design", "Communication visuelle digitale."],
     en: ["Social Design", "Digital visual communication."],
-  },
-  {
-    id: "brochure-asaf-verso",
-    image: "brochure-esaf-verso.webp",
-    width: 1600,
-    height: 1131,
-    category: "print",
-    fr: [
-      "Brochure ASAF — verso",
-      "Présentation des axes d’action de l’association.",
-    ],
-    en: [
-      "ASAF brochure — back",
-      "Overview of the association’s areas of action.",
-    ],
   },
 ];
 

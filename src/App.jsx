@@ -8,6 +8,7 @@ import Method from "./components/Method.jsx";
 import Portfolio from "./components/Portfolio.jsx";
 import Services from "./components/Services.jsx";
 import Skills from "./components/Skills.jsx";
+import WhatsAppButton from "./components/WhatsAppButton.jsx";
 import { LANGUAGE_KEY, OBSERVED_SECTIONS } from "./data/site.js";
 import { translations } from "./data/translations.js";
 import useActiveSection from "./hooks/useActiveSection.js";
@@ -55,6 +56,8 @@ function App() {
       </main>
 
       <Footer t={t} inert={menuOpen} />
+
+      <WhatsAppButton t={t} hidden={menuOpen} />
     </>
   );
 }

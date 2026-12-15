@@ -127,6 +127,9 @@ export default function Header({
                   {pad2(index + 1)}
                 </span>
                 <span className="nav-label">{t.nav[index]}</span>
+                <span className="nav-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             </li>
           ))}
@@ -147,25 +150,28 @@ export default function Header({
           {language === "fr" ? "EN" : "FR"}
         </button>
         <div className="nav-mobile-footer">
-          <div
-            className="nav-language"
-            role="group"
-            aria-label={t.languageLabel}
-          >
-            {["fr", "en"].map((code) => (
-              <button
-                key={code}
-                type="button"
-                lang={code}
-                aria-pressed={language === code}
-                onClick={() => setLanguage(code)}
-              >
-                {code.toUpperCase()}
-              </button>
-            ))}
-          </div>
-          <div className="nav-social">
-            <SocialLinks whatsappMessage={t.whatsappMessage} />
+          <p className="nav-tagline">{t.slogan}</p>
+          <div className="nav-mobile-meta">
+            <div
+              className="nav-language"
+              role="group"
+              aria-label={t.languageLabel}
+            >
+              {["fr", "en"].map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  aria-pressed={language === code}
+                  onClick={() => setLanguage(code)}
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <div className="nav-social">
+              <SocialLinks whatsappMessage={t.whatsappMessage} />
+            </div>
           </div>
         </div>
       </nav>

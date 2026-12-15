@@ -3312,3 +3312,56 @@ main:focus {
     gap: 16px;
   }
 }
+
+/* =========================================================
+   Méthode : section plus compacte (mêmes rythmes que Services)
+   ========================================================= */
+.method-section {
+  padding-top: clamp(48px, 7svh, 72px);
+  padding-bottom: clamp(48px, 7svh, 72px);
+}
+.method-section .section-heading {
+  margin-bottom: 28px;
+}
+.method-step h3 {
+  margin: 16px 0 6px;
+}
+.method-step p {
+  line-height: 1.6;
+}
+@media (max-width: 960px) {
+  .method-grid {
+    gap: 28px 24px;
+  }
+}
+@media (max-width: 640px) {
+  .method-section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .method-grid {
+    gap: 24px;
+  }
+  .method-number {
+    font-size: 26px;
+  }
+  .method-step h3 {
+    margin-top: 12px;
+  }
+}
+
+/* Studio : les domaines de création passent à la ligne au lieu de déborder */
+.about-expertise ul {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+@media (min-width: 961px) {
+  .about-expertise {
+    display: block;
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+  .about-expertise ul {
+    margin-top: 14px;
+  }
+}

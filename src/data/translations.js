@@ -104,23 +104,23 @@ export const translations = {
     next: "Projet suivant",
     aboutEyebrow: "LE STUDIO",
     aboutTitleLines: [
-      "Designer graphique,",
-      "bâtisseur",
-      "d’identités de marque.",
+      "Designer graphique",
+      "au service des",
+      "petites entreprises.",
     ],
     aboutName: "NAGNOVA Houssen bin Yliasse",
-    aboutRole: "Designer graphique & créatif visuel",
+    aboutRole: "Fondateur · Designer graphique & photographe",
     aboutPortrait: "Portrait professionnel de NAGNOVA Houssen bin Yliasse",
     aboutBio:
-      "Je suis le fondateur de NAGNOVA, un studio de design graphique qui transforme des idées en systèmes visuels clairs, cohérents et mémorables. Depuis 2022, je travaille comme graphiste et photographe indépendant. Chaque projet s’appuie sur une structure solide, une identité forte et une exécution soignée.",
+      "Graphiste et photographe indépendant depuis 2022, j’ai fondé NAGNOVA DESIGNER pour aider les petites entreprises à se présenter avec une image professionnelle, visible et cohérente, celle qu’elles méritent.",
     aboutBioSecond:
-      "Du logo à la charte graphique complète, en passant par les supports de communication et l’édition imprimée, je conçois des identités pensées pour durer, rigoureuses dans la grille et audacieuses dans l’exécution.",
+      "Je commence par comprendre votre activité et vos clients, puis je traduis ce qui vous rend unique en un logo, une identité et des supports qui travaillent ensemble : de l’affiche à la carte de visite, chaque création est pensée pour inspirer confiance et donner envie de vous contacter.",
     aboutMantra: ["Le beau attire.", "Le sens convainc."],
     aboutPhotoBadgeValue: "04+",
     aboutPhotoBadge: "ANS D’EXPÉRIENCE",
-    aboutVision: "Ma vision",
+    aboutVision: "Mon approche",
     aboutVisionText:
-      "Créer des designs qui ne se contentent pas d’être beaux, mais qui ont un objectif, racontent une histoire et permettent aux marques de se distinguer.",
+      "Un beau visuel ne suffit pas : il doit servir un objectif. Être reconnu, rassurer, attirer de nouveaux clients. Chaque création part de là.",
     aboutExpertise: "Mes domaines de création",
     aboutExpertises: [
       "Identité visuelle et branding",
@@ -289,20 +289,20 @@ export const translations = {
     zoomHintTouch: "Tap or pinch to zoom",
     next: "Next project",
     aboutEyebrow: "THE STUDIO",
-    aboutTitleLines: ["Graphic designer,", "builder", "of brand identities."],
+    aboutTitleLines: ["Graphic design", "for small", "businesses."],
     aboutName: "NAGNOVA Houssen bin Yliasse",
-    aboutRole: "Graphic designer & visual creative",
+    aboutRole: "Founder · Graphic designer & photographer",
     aboutPortrait: "Professional portrait of NAGNOVA Houssen bin Yliasse",
     aboutBio:
-      "I’m the founder of NAGNOVA, a graphic design studio that turns ideas into clear, consistent, memorable visual systems. Since 2022, I’ve worked as an independent graphic designer and photographer. Every project is grounded in a strong structure, a distinctive identity, and thoughtful execution.",
+      "An independent graphic designer and photographer since 2022, I founded NAGNOVA DESIGNER to help small businesses present themselves with the professional, visible and consistent image they deserve.",
     aboutBioSecond:
-      "From logos and complete brand guidelines to communication materials and print, I create identities designed to last, precise in their grid and bold in their execution.",
+      "I start by understanding your business and your customers, then turn what makes you unique into a logo, an identity and materials that work together: from posters to business cards, every piece is designed to build trust and make people want to get in touch.",
     aboutMantra: ["Beauty attracts.", "Meaning persuades."],
     aboutPhotoBadgeValue: "04+",
     aboutPhotoBadge: "YEARS OF EXPERIENCE",
-    aboutVision: "My vision",
+    aboutVision: "My approach",
     aboutVisionText:
-      "Creating designs that do more than look beautiful: they have a purpose, tell a story, and help brands stand out.",
+      "Looking good is not enough: a design has to serve a purpose. Being recognised, reassuring, attracting new customers. Every piece starts there.",
     aboutExpertise: "Creative fields",
     aboutExpertises: [
       "Visual identity & branding",

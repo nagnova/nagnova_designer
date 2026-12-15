@@ -136,7 +136,7 @@ export default function Contact({ t }) {
           <textarea
             id="contact-message"
             name="message"
-            rows="5"
+            rows="4"
             placeholder={t.messagePlaceholder}
             maxLength={3000}
             required

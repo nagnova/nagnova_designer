@@ -3365,3 +3365,60 @@ main:focus {
     margin-top: 14px;
   }
 }
+
+/* =========================================================
+   Contact : section plus compacte
+   Hauteur naturelle (plus d'écran entier imposé), formulaire
+   resserré, mêmes marges que Services et Méthode.
+   ========================================================= */
+.contact-section {
+  min-height: 0;
+  padding-top: clamp(48px, 7svh, 72px);
+  padding-bottom: clamp(48px, 7svh, 72px);
+}
+.contact-section .eyebrow {
+  margin-bottom: 12px;
+}
+.contact-section h2 {
+  margin-bottom: 14px;
+}
+.contact-copy > p:not(.eyebrow) {
+  line-height: 1.65;
+}
+.contact-actions {
+  margin-top: 22px;
+}
+.contact-copy > p.contact-direct {
+  margin-top: 18px;
+}
+.contact-form {
+  gap: 6px;
+  padding: 26px;
+}
+.contact-form label {
+  margin-top: 6px;
+}
+.contact-form label:first-of-type {
+  margin-top: 0;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 10px 12px;
+}
+.contact-form .button {
+  margin-top: 12px;
+}
+@media (max-width: 960px) {
+  .contact-section {
+    gap: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .contact-section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .contact-form {
+    padding: 20px;
+  }
+}

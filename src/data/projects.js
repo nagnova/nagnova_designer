@@ -9,6 +9,70 @@
 //   n'affiche ces rubriques que si elles sont renseignées.
 export const projects = [
   {
+    id: "jbl-boombox-3",
+    image: "JBL-BOOMBOX-3.jpg",
+    width: 800,
+    height: 800,
+    category: "social",
+    fr: [
+      "JBL Boombox 3",
+      "Visuel publicitaire produit pour les réseaux sociaux : enceinte portable, 24 h d’autonomie.",
+    ],
+    en: [
+      "JBL Boombox 3",
+      "Product advertising visual for social media: portable speaker, 24-hour battery life.",
+    ],
+  },
+  {
+    id: "mofo-gasy",
+    image: "MOFO-GASY.jpg",
+    width: 800,
+    height: 800,
+    category: "social",
+    fr: [
+      "Mofo Gasy",
+      "Visuel promotionnel pour les réseaux sociaux autour d’une spécialité malgache.",
+    ],
+    en: [
+      "Mofo Gasy",
+      "Social media promotional visual featuring a Malagasy speciality.",
+    ],
+  },
+  {
+    id: "merch-nagnova",
+    image: "hoodie-nagnova.jpg",
+    width: 800,
+    height: 534,
+    category: "merch",
+    gallery: [{ image: "tshirt-nagnova.jpg", width: 800, height: 533 }],
+    fr: [
+      "Merch NAGNOVA",
+      "Marquage textile aux couleurs du studio, présenté en mockups sur hoodie et t-shirt.",
+    ],
+    en: [
+      "NAGNOVA merch",
+      "Apparel print in the studio’s colours, shown as hoodie and T-shirt mockups.",
+    ],
+  },
+  {
+    id: "wow-burger",
+    image: "wow-burger.jpg",
+    width: 800,
+    height: 800,
+    category: "social",
+    fr: ["Wow Burger", "Visuel promotionnel pour la restauration rapide."],
+    en: ["Wow Burger", "Promotional fast-food design."],
+  },
+  {
+    id: "coffee-menu",
+    image: "COFFEE.jpg",
+    width: 800,
+    height: 800,
+    category: "social",
+    fr: ["Coffee Menu", "Visuel promotionnel pour un café, prix mis en avant."],
+    en: ["Coffee Menu", "Promotional coffee shop visual with price highlight."],
+  },
+  {
     id: "new-years",
     image: "new-years.webp",
     width: 800,
@@ -121,14 +185,14 @@ export const categoryCounts = projects.reduce(
   { all: projects.length },
 );
 
+// Logos officiels des logiciels (public/outils/), dans leurs couleurs d'origine.
+// `wordmark` : le logo contient déjà le nom, qui n'est donc pas répété.
 export const technologies = [
-  { name: "Illustrator", mark: "Ai", style: "illustrator" },
-  { name: "InDesign", mark: "Id", style: "indesign" },
-  { name: "Canva", mark: "C", style: "canva" },
-  { name: "Photoshop", mark: "Ps", style: "photoshop" },
-  { name: "Lightroom", mark: "Lr", style: "lightroom" },
-  { name: "Premiere Pro", mark: "Pr", style: "premiere" },
-  { name: "After Effects", mark: "Ae", style: "after-effects" },
-  { name: "Microsoft Office", mark: "▦", style: "office" },
-  { name: "Sage 100", mark: "sage", style: "sage" },
+  { name: "Illustrator", logo: "illustrator.svg" },
+  { name: "InDesign", logo: "indesign.svg" },
+  { name: "Canva", logo: "canva.svg", wordmark: true },
+  { name: "Photoshop", logo: "photoshop.svg" },
+  { name: "Lightroom", logo: "lightroom.svg" },
+  { name: "Premiere Pro", logo: "premiere.svg" },
+  { name: "After Effects", logo: "after-effects.svg" },
 ];

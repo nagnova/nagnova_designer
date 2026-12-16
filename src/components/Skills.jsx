@@ -3,6 +3,12 @@ import { pad2 } from "../lib/format.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 
+// Chaque copie du bandeau répète la liste : sa largeur dépasse ainsi
+// toujours la zone visible, sans vide pendant la boucle.
+const loopTechnologies = [false, true].flatMap((repeat) =>
+  technologies.map((technology) => ({ technology, repeat })),
+);
+
 export default function Skills({ t }) {
   return (
     <section className="skills-section" id="competences">
@@ -37,15 +43,32 @@ export default function Skills({ t }) {
                     key={copy}
                     aria-hidden={copy === 1 ? "true" : undefined}
                   >
-                    {technologies.map((technology) => (
-                      <li className="technology-item" key={technology.name}>
+                    {loopTechnologies.map(({ technology, repeat }) => (
+                      <li
+                        className={`technology-item${
+                          repeat ? " is-repeat" : ""
+                        }`}
+                        key={`${technology.name}-${repeat}`}
+                        aria-hidden={repeat ? "true" : undefined}
+                      >
+                        <img
+                          className={`technology-logo${
+                            technology.wordmark ? " is-wordmark" : ""
+                          }`}
+                          src={`/outils/${technology.logo}`}
+                          alt=""
+                          width={technology.wordmark ? 80 : 42}
+                          height={technology.wordmark ? 30 : 42}
+                          loading="lazy"
+                          decoding="async"
+                        />
                         <span
-                          className={`technology-mark ${technology.style}`}
-                          aria-hidden="true"
+                          className={
+                            technology.wordmark
+                              ? "visually-hidden"
+                              : "technology-name"
+                          }
                         >
-                          {technology.mark}
-                        </span>
-                        <span className="technology-name">
                           {technology.name}
                         </span>
                       </li>

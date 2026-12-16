@@ -21,6 +21,8 @@ import Reveal from "./Reveal.jsx";
 const MAX_REVEAL_DELAY = 360;
 // Durée de sortie des cartes avant l'affichage d'un autre filtre (App.css).
 const FILTER_EXIT_MS = 220;
+// Projets affichés avant « Voir plus » : trois rangées sur ordinateur.
+const INITIAL_VISIBLE = 9;
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,6 +40,9 @@ export default function Portfolio({ t, language }) {
   const [stepDirection, setStepDirection] = useState(0);
   const [closingProject, setClosingProject] = useState(false);
   const [indicator, setIndicator] = useState(null);
+  const [expanded, setExpanded] = useState(false);
+  const focusAfterExpand = useRef(false);
+  const gridRef = useRef(null);
   const columnCount = useColumnCount();
   const [counterRef, shownCount] = useCountUp(categoryCounts[category], {
     repeat: true,
@@ -60,9 +65,18 @@ export default function Portfolio({ t, language }) {
         : projects.filter((project) => project.category === shownCategory),
     [shownCategory],
   );
+  const hiddenCount = expanded
+    ? 0
+    : Math.max(filteredProjects.length - INITIAL_VISIBLE, 0);
+  const canCollapse = expanded && filteredProjects.length > INITIAL_VISIBLE;
+  const visibleProjects = useMemo(
+    () =>
+      expanded ? filteredProjects : filteredProjects.slice(0, INITIAL_VISIBLE),
+    [filteredProjects, expanded],
+  );
   const projectColumns = useMemo(
-    () => distributeInColumns(filteredProjects, columnCount),
-    [filteredProjects, columnCount],
+    () => distributeInColumns(visibleProjects, columnCount),
+    [visibleProjects, columnCount],
   );
   const activeProject =
     activeIndex === null ? null : filteredProjects[activeIndex];
@@ -71,6 +85,7 @@ export default function Portfolio({ t, language }) {
     if (!(next in categoryCounts)) return;
     window.clearTimeout(exitTimer.current);
     setCategory(next);
+    setExpanded(false);
     if (prefersReducedMotion()) {
       setShownCategory(next);
       return;
@@ -82,6 +97,28 @@ export default function Portfolio({ t, language }) {
   }, []);
 
   useEffect(() => () => window.clearTimeout(exitTimer.current), []);
+
+  // Après « Voir plus », le clavier reprend sur la première carte ajoutée.
+  useEffect(() => {
+    if (!expanded || !focusAfterExpand.current) return;
+    focusAfterExpand.current = false;
+    gridRef.current
+      ?.querySelector(`[data-index="${INITIAL_VISIBLE}"] .project-card`)
+      ?.focus({ preventScroll: true });
+  }, [expanded]);
+
+  const showMore = () => {
+    focusAfterExpand.current = true;
+    setExpanded(true);
+  };
+
+  const showLess = () => {
+    setExpanded(false);
+    gridRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+  };
 
   // Pastille du filtre actif : elle glisse d'un bouton à l'autre.
   useLayoutEffect(() => {
@@ -283,11 +320,16 @@ export default function Portfolio({ t, language }) {
           className={`portfolio-grid${leaving ? " is-leaving" : ""}`}
           key={shownCategory}
           aria-busy={leaving}
+          ref={gridRef}
         >
           {projectColumns.map((column, columnIndex) => (
             <ul className="portfolio-column" key={columnIndex}>
               {column.map(({ project, index }, rowIndex) => (
-                <li className="portfolio-item" key={project.id}>
+                <li
+                  className="portfolio-item"
+                  key={project.id}
+                  data-index={index}
+                >
                   <Reveal
                     delay={Math.min(
                       columnIndex * 90 + rowIndex * 60,
@@ -307,6 +349,20 @@ export default function Portfolio({ t, language }) {
             </ul>
           ))}
         </div>
+
+        {(hiddenCount > 0 || canCollapse) && !leaving && (
+          <div className="portfolio-more">
+            <button
+              type="button"
+              className="button button-secondary portfolio-more-button"
+              aria-expanded={expanded}
+              onClick={expanded ? showLess : showMore}
+            >
+              {expanded ? t.showLess : t.showMore(hiddenCount)}
+              <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>
+            </button>
+          </div>
+        )}
 
         <Reveal className="portfolio-cta">
           <p>{t.portfolioCta}</p>

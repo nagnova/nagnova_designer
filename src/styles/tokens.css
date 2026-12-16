@@ -55,13 +55,10 @@
   --type-statement: clamp(20px, 2vw, 26px); /* phrases d'appel */
   --type-subtitle: clamp(18px, 1.4vw, 20px); /* titres de cartes */
 
-  /* Textures des sections noires (générées en SVG : aucun fichier chargé).
-     Grain : blanc pur, son opacité est réglée dans App.css.
-     Arches : trois arches concentriques tirées du creux du monogramme. */
+  /* Texture des sections noires (générée en SVG : aucun fichier chargé).
+     Grain blanc pur ; son opacité est réglée ici. */
   --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --texture-arches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1050' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='M100 1050V500a400 400 0 0 1 800 0v550'/%3E%3Cpath d='M220 1050V500a280 280 0 0 1 560 0v550'/%3E%3Cpath d='M340 1050V500a160 160 0 0 1 320 0v550'/%3E%3C/svg%3E");
   --texture-grain-opacity: 0.055;
-  --texture-arches-opacity: 0.07;
 
   /* Mise en page et mouvement */
   --content-width: 1160px;

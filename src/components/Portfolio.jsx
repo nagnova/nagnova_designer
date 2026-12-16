@@ -12,17 +12,18 @@ import useColumnCount from "../hooks/useColumnCount.js";
 import useCountUp from "../hooks/useCountUp.js";
 import useDragScroll from "../hooks/useDragScroll.js";
 import { pad2 } from "../lib/format.js";
-import { distributeInColumns } from "../lib/masonry.js";
+import { distributeInColumns, pickVisibleCount } from "../lib/masonry.js";
 import ProjectCard from "./ProjectCard.jsx";
 import ProjectLightbox from "./ProjectLightbox.jsx";
 import Reveal from "./Reveal.jsx";
 
 // Décalage maximal de l'apparition des cartes, pour ne jamais faire attendre.
-const MAX_REVEAL_DELAY = 360;
+const MAX_REVEAL_DELAY = 240;
 // Durée de sortie des cartes avant l'affichage d'un autre filtre (App.css).
 const FILTER_EXIT_MS = 220;
-// Projets affichés avant « Voir plus » : trois rangées sur ordinateur.
-const INITIAL_VISIBLE = 9;
+// Projets affichés avant « Voir plus », selon le nombre de colonnes
+// (1, 2 ou 3) ; ajusté ensuite pour que les colonnes finissent à niveau.
+const INITIAL_VISIBLE = { 1: 6, 2: 8, 3: 9 };
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -65,14 +66,21 @@ export default function Portfolio({ t, language }) {
         : projects.filter((project) => project.category === shownCategory),
     [shownCategory],
   );
-  const hiddenCount = expanded
-    ? 0
-    : Math.max(filteredProjects.length - INITIAL_VISIBLE, 0);
-  const canCollapse = expanded && filteredProjects.length > INITIAL_VISIBLE;
+  const initialCount = useMemo(
+    () =>
+      pickVisibleCount(
+        filteredProjects,
+        columnCount,
+        INITIAL_VISIBLE[columnCount] ?? 9,
+      ),
+    [filteredProjects, columnCount],
+  );
+  const hiddenCount = expanded ? 0 : filteredProjects.length - initialCount;
+  const canCollapse = expanded && filteredProjects.length > initialCount;
   const visibleProjects = useMemo(
     () =>
-      expanded ? filteredProjects : filteredProjects.slice(0, INITIAL_VISIBLE),
-    [filteredProjects, expanded],
+      expanded ? filteredProjects : filteredProjects.slice(0, initialCount),
+    [filteredProjects, expanded, initialCount],
   );
   const projectColumns = useMemo(
     () => distributeInColumns(visibleProjects, columnCount),
@@ -103,9 +111,9 @@ export default function Portfolio({ t, language }) {
     if (!expanded || !focusAfterExpand.current) return;
     focusAfterExpand.current = false;
     gridRef.current
-      ?.querySelector(`[data-index="${INITIAL_VISIBLE}"] .project-card`)
+      ?.querySelector(`[data-index="${initialCount}"] .project-card`)
       ?.focus({ preventScroll: true });
-  }, [expanded]);
+  }, [expanded, initialCount]);
 
   const showMore = () => {
     focusAfterExpand.current = true;
@@ -332,7 +340,7 @@ export default function Portfolio({ t, language }) {
                 >
                   <Reveal
                     delay={Math.min(
-                      columnIndex * 90 + rowIndex * 60,
+                      columnIndex * 70 + rowIndex * 45,
                       MAX_REVEAL_DELAY,
                     )}
                   >

@@ -18,9 +18,8 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid rgb(10 10 10 / 8%);
-  backdrop-filter: blur(14px);
 }
 
 .brand,
@@ -154,10 +153,10 @@ main {
 .reveal {
   min-width: 0;
   opacity: 0;
-  transform: translateY(34px) scale(0.98);
+  transform: translateY(24px) scale(0.98);
   transition:
-    opacity 780ms ease,
-    transform 780ms var(--ease-out);
+    opacity 560ms ease,
+    transform 560ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-visible {
@@ -325,7 +324,7 @@ main {
 .visual-grid {
   position: absolute;
   z-index: -2;
-  inset: 0;
+  inset: -32px 0 0 -32px;
   opacity: 0.25;
   background-image:
     linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
@@ -393,9 +392,7 @@ main {
 
 @keyframes grid-drift {
   to {
-    background-position:
-      64px 32px,
-      32px 64px;
+    transform: translate3d(32px, 32px, 0);
   }
 }
 
@@ -1891,12 +1888,11 @@ main:focus {
   top: 12px;
   padding: 7px 10px;
   border-radius: 999px;
-  background: rgb(10 10 10 / 72%);
+  background: rgb(10 10 10 / 80%);
   color: var(--color-white);
   font: var(--weight-ui) 12px/1 var(--font-ui);
   letter-spacing: 0.8px;
   font-variant-numeric: tabular-nums;
-  backdrop-filter: blur(6px);
   transition: background 240ms ease;
 }
 .project-card-index {
@@ -2726,23 +2722,23 @@ main:focus {
   opacity: 1;
 }
 .reveal.is-visible .project-card-media img {
-  animation: pf-curtain 1100ms var(--ease-out)
-    calc(var(--reveal-delay, 0ms) + 80ms) backwards;
+  animation: pf-curtain 750ms var(--ease-out)
+    calc(var(--reveal-delay, 0ms) + 40ms) backwards;
 }
 .reveal.is-visible .project-card-index,
 .reveal.is-visible .project-card-count {
-  animation: pf-drop 500ms var(--ease-out)
-    calc(var(--reveal-delay, 0ms) + 520ms) backwards;
+  animation: pf-drop 400ms var(--ease-out)
+    calc(var(--reveal-delay, 0ms) + 360ms) backwards;
 }
 .reveal.is-visible .project-card-meta > * {
-  animation: pf-rise 700ms var(--ease-out) backwards;
-  animation-delay: calc(var(--reveal-delay, 0ms) + 300ms);
+  animation: pf-rise 550ms var(--ease-out) backwards;
+  animation-delay: calc(var(--reveal-delay, 0ms) + 200ms);
 }
 .reveal.is-visible .project-card-meta > :nth-child(2) {
-  animation-delay: calc(var(--reveal-delay, 0ms) + 380ms);
+  animation-delay: calc(var(--reveal-delay, 0ms) + 250ms);
 }
 .reveal.is-visible .project-card-meta > :nth-child(3) {
-  animation-delay: calc(var(--reveal-delay, 0ms) + 460ms);
+  animation-delay: calc(var(--reveal-delay, 0ms) + 300ms);
 }
 
 /* Survol : léger soulèvement, filet rouge sous le titre, flèche qui avance */
@@ -4545,17 +4541,15 @@ main:focus {
 }
 
 /* ---------- Textures des sections noires ----------
-   Grain fin sur chaque section noire, arches du monogramme en filigrane
-   dans le hero uniquement. Les textures restent sous le contenu
-   (z-index -1 dans un contexte isolé) : jamais sur les réalisations. */
-.hero,
+   Grain fin sur les sections noires, sauf le hero (laissé en noir uni).
+   La texture reste sous le contenu (z-index -1 dans un contexte isolé) :
+   jamais sur les réalisations. */
 .portfolio-section,
 .about-section,
 .about-details-section {
   position: relative;
   isolation: isolate;
 }
-.hero::before,
 .portfolio-section::before,
 .about-section::before,
 .about-details-section::before {
@@ -4567,27 +4561,4 @@ main:focus {
   opacity: var(--texture-grain-opacity);
   pointer-events: none;
   content: "";
-}
-.hero {
-  overflow: clip;
-}
-.hero::after {
-  position: absolute;
-  z-index: -1;
-  top: 40px;
-  left: calc(max(7%, (100% - var(--content-width)) / 2) - 340px);
-  width: min(78vw, 980px);
-  aspect-ratio: 1000 / 1050;
-  background: var(--texture-arches) no-repeat center / contain;
-  opacity: var(--texture-arches-opacity);
-  pointer-events: none;
-  content: "";
-}
-@media (max-width: 820px) {
-  .hero::after {
-    top: auto;
-    bottom: -12%;
-    left: -35%;
-    width: 150vw;
-  }
 }
